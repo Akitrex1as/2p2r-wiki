@@ -1409,11 +1409,11 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
   </ul>
 
   <h2>Різне</h2>
-  <ul data-icons="pickarang arrow_ender arrow_explosive arrow_torch trowel composter trident nautilus_shell record_otherside"></ul>
+  <ul data-icons="pickarang arrow_ender arrow_explosive arrow_torch trowel composter trident nautilus_shell crab_shell record_otherside"></ul>
   <ul>
     <li><i data-i="pickarang"></i><b>Підбиранг</b> — кайло-бумеранг: летить, ламає, у що влучить, і повертається з дропом. Крафтиться з діамантовим серцем камнелиса, зачаровується на Незламність, Вдачу й Шовковий дотик.</li>
     <li><b>Нові стріли:</b> <i data-i="arrow_ender"></i>ендер стріла (стріла й перлина Енду) переносить, як перлина, але далі; <i data-i="arrow_explosive"></i>вибухова (стріла й 2 пороху) вибухає; <i data-i="arrow_torch"></i>факельна стріла (стріла й смолоскип) ставить смолоскип, куди влучить.</li>
-    <li><b>Нові зілля:</b> квапливості (з кристалів призмарину), стійкості (з ендер біотиту), втоми (квапливість із ферментованим павучим оком) і бачення загрози (зі сяйвогриба): під ним темні місця, де можуть з'явитися монстри, іскрять.</li>
+    <li><b>Нові зілля:</b> квапливості (з кристалів призмарину), стійкості (з ендер біотиту), втоми (квапливість із ферментованим павучим оком), <i data-i="crab_shell"></i>стабільності (з крабового панцира: удари, стріли й вибухи відкидають удвічі слабше) і бачення загрози (зі сяйвогриба): під ним темні місця, де можуть з'явитися монстри, іскрять.</li>
     <li><b>Колозабуд:</b> блок можна поставити під той, на якому стоїш, — подивись зверху на його нижню грань, і біля прицілу з'явиться рамка. <kbd>N</kbd> фіксує напрямок блоків, що ставляться.</li>
     <li><b>Нотні блоки:</b> власне меню налаштування, а з головою моба зверху грають його звук.</li>
     <li><b>Пил світлокаменю й порох</b> кладуться на землю. <b>Крихітна картоплинка</b> говорить, якщо її назвати.</li>
@@ -1592,7 +1592,7 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
       <tr><td class="mobn"><img class="mob" src="tex/m_archaeologist.png" alt="" width="48" height="48" loading="lazy"><b>Археолог</b></td><td>будиночки в стінах печер, Y 20–50</td><td>Мирний житель-торговець. З нього падає капелюх, що збільшує видобуток руди.</td><td>Quark</td></tr>
       <tr><td class="mobn"><img class="mob" src="tex/m_stoneling.png" alt="" width="48" height="48" loading="lazy"><b>Камнелис</b></td><td>печери нижче Y 24</td><td>Боязкий кам'яний звір: ховається, коли підходиш. Приручається й носить предмет; з нього може випасти діамантове серце.</td><td>Quark</td></tr>
       <tr><td class="mobn"><img class="mob" src="tex/m_frog.png" alt="" width="48" height="48" loading="lazy"><b>Жаба</b></td><td>болота</td><td>Мирна. Ніжки жаби — їжа, а смажені йдуть на зілля стрибучості. По середах жаби знають, який сьогодні день.</td><td>Quark</td></tr>
-      <tr><td class="mobn"><img class="mob" src="tex/m_crab.png" alt="" width="48" height="48" loading="lazy"><b>Краб</b></td><td>пляжі</td><td>Мирний. Крабові ніжки — їжа, крабовий панцир іде на зілля стійкості до відкидання.</td><td>Quark</td></tr>
+      <tr><td class="mobn"><img class="mob" src="tex/m_crab.png" alt="" width="48" height="48" loading="lazy"><b>Краб</b></td><td>пляжі</td><td>Мирний. Крабові ніжки — їжа, з крабового панцира варять <a href="#features">зілля стабільності</a>.</td><td>Quark</td></tr>
       <tr><td class="mobn"><img class="mob" src="tex/m_spectre.png" alt="" width="48" height="48" loading="lazy"><b>Примара</b></td><td>темрява глибоко під землею, особливо біля споруд</td><td>Майже невидима. Від її дотику на речі лягають прокляття; чаклунська шапка захищає.</td><td>Charm</td></tr>
       <tr><td class="mobn"><img class="mob" src="tex/m_fox.png" alt="" width="48" height="48" loading="lazy"><b>Лисиця</b></td><td>темні ліси, рідше інші ліси</td><td>Мирна; її можна приручити.</td><td>Outfox</td></tr>
       <tr><td class="mobn"><img class="mob px" src="tex/m_tumbleweed.png" alt="" width="48" height="48" loading="lazy"><b>Перекотиполе</b></td><td>пустелі біля сухих кущів</td><td>Котиться вітром і топче посіви. Якщо розбити, випадає дрібниця: кістки, пір'я, насіння, зрідка смарагд, діамант чи сідло.</td><td>Tumbleweed</td></tr>
@@ -2250,7 +2250,8 @@ const NAMES = {
   slime_bucket: "Відро зі слимаком", witch_hat: "Чаклунська шапка", pickarang: "Підбиранг", arrow_ender: "Ендер стріла",
   arrow_explosive: "Вибухова стріла", arrow_torch: "Факельна стріла", composter: "Компостер", trident: "Тризуб", nautilus_shell: "Оболонка наутилуса",
   record_otherside: "Музична платівка «otherside»", trowel: "Кельма", minecart: "Вагонетка", chest_minecart: "Вагонетка зі скринею", saddle: "Сідло",
-  golden_apple: "Золоте яблуко"
+  golden_apple: "Золоте яблуко",
+  crab_shell: "Крабовий панцир"
 };
 const ORE_NAMES = { copper: "мідь", tin: "олово", sapphire: "сапфір", desh: "деш", iron: "залізо", aluminum: "алюміній", ilmenite: "ільменіт",
   quartz: "кварц", silicon: "кремній", nickel: "нікель", magnesium: "магній", meteoriciron: "метеоритне залізо", dolomite: "доломіт",
