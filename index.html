@@ -312,6 +312,26 @@ table.kv th { text-align: left; white-space: nowrap; color: var(--muted); font-w
 .net-map .en { stroke: var(--sun); } .net-map .ox { stroke: var(--g-visual, #5fe0f0); }
 .net-map .oil { stroke: var(--faint); } .net-map .fuel { stroke: var(--warn); }
 .note-box { border-left: 3px solid var(--line); padding: 8px 12px; margin: 10px 0 16px; color: var(--muted); }
+/* speeds */
+.speeds { overflow-x: clip; margin: 14px 0 8px; display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 3px 12px; align-items: center; }
+.speeds .sp-axis { font: 500 11px var(--mono); color: var(--faint); position: relative; height: 16px; }
+.speeds .sp-axis span { position: absolute; transform: translateX(-50%); }
+.speeds .sp-axis span:first-child { transform: none; }
+.speeds .sp-axis span:last-child { transform: translateX(-100%); }
+.speeds .sp-stage { grid-column: 1 / -1; font: 600 11.5px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 10px; padding-bottom: 2px; border-bottom: 1px solid var(--rule); }
+.speeds .sp-who { font-size: 13.5px; line-height: 1.3; min-width: 0; }
+.speeds .sp-who small { display: block; color: var(--faint); font-size: 12px; }
+.speeds .sp-who i[data-i] { margin-right: 4px; }
+.speeds .sp-track { position: relative; height: 22px; background-image: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px calc(100% / 6)); background-size: calc(100% - 1px) 100%; background-repeat: no-repeat; border-right: 1px solid var(--rule); }
+.speeds .sp-bar { position: absolute; left: 0; top: 5px; height: 12px; background: var(--focus); }
+.speeds .sp-more { position: absolute; top: 5px; height: 12px; background: color-mix(in srgb, var(--focus) 32%, transparent); }
+.speeds .sp-val { position: absolute; top: 2px; font: 500 12px var(--mono); color: var(--ink); white-space: nowrap; padding-left: 6px; }
+.speeds .sp-val.in { transform: translateX(-100%); padding: 0 6px 0 0; }
+.speeds-key { font-size: 13px; color: var(--muted); margin: 4px 0 16px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+.speeds-key b { display: inline-block; width: 18px; height: 10px; margin-right: 6px; vertical-align: -1px; background: var(--focus); }
+.speeds-key b.sp-more { background: color-mix(in srgb, var(--focus) 32%, transparent); }
+@media (max-width: 520px) { .speeds { grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); gap: 3px 8px; } .speeds .sp-who small { display: none; } }
+/* /speeds */
 .vp-figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 6px 18px; margin: 14px 0 20px; }
 .vp-figs .net-fig { margin: 0; }
 .net-map.vp { min-width: 0; }
@@ -1253,6 +1273,34 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
     <tr><td>Ранець із модулем орієнтації</td><td>40</td><td>схема з міст Енду</td></tr>
     <tr><td><i data-i="ender_pearl"></i>Перлина Енду, короткі телепорти</td><td>миттєво</td><td>ендермени; астероїди</td></tr>
   </table></div>
+  <h2>Що швидше на кожному етапі</h2>
+  <!-- vp:speeds -->
+<div class="speeds" role="img" aria-label="Швидкість кожного способу пересування в блоках за секунду, від старту до Енду. Точні числа — у таблиці вище.">
+<div></div><div class="sp-axis"><span style="left:0.00%">0</span><span style="left:16.67%">10</span><span style="left:33.33%">20</span><span style="left:50.00%">30</span><span style="left:66.67%">40</span><span style="left:83.33%">50</span><span style="left:100.00%">60</span></div>
+<div class="sp-stage">Старт</div>
+<div class="sp-who">Пішки<small>нічого</small></div><div class="sp-track" title="Пішки: 4,3 блоків за секунду"><div class="sp-bar" style="width:7.17%"></div><span class="sp-val" style="left:7.17%">4,3</span></div>
+<div class="sp-who">Біг, зі стрибками<small>нічого</small></div><div class="sp-track" title="Біг, зі стрибками: 5,6–7 блоків за секунду"><div class="sp-bar" style="width:9.33%"></div><div class="sp-more" style="left:9.33%;width:2.33%"></div><span class="sp-val" style="left:11.67%">5,6–7</span></div>
+<div class="sp-who">Плавання зі спринтом<small>нічого</small></div><div class="sp-track" title="Плавання зі спринтом: ~5,5 блоків за секунду"><div class="sp-bar" style="width:9.17%"></div><span class="sp-val" style="left:9.17%">~5,5</span></div>
+<div class="sp-who"><i data-i="boat"></i>Човен по воді<small>5 дощок</small></div><div class="sp-track" title="Човен по воді: 8 блоків за секунду"><div class="sp-bar" style="width:13.33%"></div><span class="sp-val" style="left:13.33%">8</span></div>
+<div class="sp-who"><i data-i="saddle"></i>Кінь<small>сідло з луту; у кожного коня своя</small></div><div class="sp-track" title="Кінь: 5–14 блоків за секунду"><div class="sp-bar" style="width:8.33%"></div><div class="sp-more" style="left:8.33%;width:15.00%"></div><span class="sp-val" style="left:23.33%">5–14</span></div>
+<div class="sp-stage">Залізо й алмази</div>
+<div class="sp-who"><i data-i="minecart"></i>Вагонетка, золоті рейки<small>залізо, золото</small></div><div class="sp-track" title="Вагонетка, золоті рейки: 8 блоків за секунду"><div class="sp-bar" style="width:13.33%"></div><span class="sp-val" style="left:13.33%">8</span></div>
+<div class="sp-who">Гак<small>в середньому 10–18; 3 залізо, нитки</small></div><div class="sp-track" title="Гак: 10–40 блоків за секунду"><div class="sp-bar" style="width:16.67%"></div><div class="sp-more" style="left:16.67%;width:50.00%"></div><span class="sp-val" style="left:66.67%">10–40</span></div>
+<div class="sp-who"><i data-i="ice"></i>Човен по льоду<small>лід у холоді, у спеці — утрамбований</small></div><div class="sp-track" title="Човен по льоду: ~40 блоків за секунду"><div class="sp-bar" style="width:66.67%"></div><span class="sp-val" style="left:66.67%">~40</span></div>
+<div class="sp-who"><i data-i="rail_highspeed"></i>Швидкісні рейки<small>на 1000 блоків ~250 заліза й ~42 алмази</small></div><div class="sp-track" title="Швидкісні рейки: ~40 блоків за секунду"><div class="sp-bar" style="width:66.67%"></div><span class="sp-val" style="left:66.67%">~40</span></div>
+<div class="sp-stage">Незер і храми</div>
+<div class="sp-who">Зілля швидкості II<small>Незер</small></div><div class="sp-track" title="Зілля швидкості II: ~7,8 блоків за секунду"><div class="sp-bar" style="width:13.00%"></div><span class="sp-val" style="left:13.00%">~7,8</span></div>
+<div class="sp-who"><i data-i="trident"></i>Тризуб із «Тягуном»<small>ривок; лише у воді чи під дощем</small></div><div class="sp-track" title="Тризуб із «Тягуном»: 30–60 блоків за секунду"><div class="sp-bar" style="width:50.00%"></div><div class="sp-more" style="left:50.00%;width:50.00%"></div><span class="sp-val in" style="left:100.00%">30–60</span></div>
+<div class="sp-stage">Космос</div>
+<div class="sp-who">Реактивний ранець<small>у боки / вгору; сталь, батарея</small></div><div class="sp-track" title="Реактивний ранець: 2,5 / 15 блоків за секунду"><div class="sp-bar" style="width:4.17%"></div><div class="sp-more" style="left:4.17%;width:20.83%"></div><span class="sp-val" style="left:25.00%">2,5 / 15</span></div>
+<div class="sp-who"><i data-i="rocket_engine"></i>Прискорювачі бігу<small>наголінники скафандра</small></div><div class="sp-track" title="Прискорювачі бігу: ~10 блоків за секунду"><div class="sp-bar" style="width:16.67%"></div><span class="sp-val" style="left:16.67%">~10</span></div>
+<div class="sp-who"><i data-i="buggy_wheel"></i>Місячне багі<small>ракетне паливо, лише на планетах</small></div><div class="sp-track" title="Місячне багі: 10 блоків за секунду"><div class="sp-bar" style="width:16.67%"></div><span class="sp-val" style="left:16.67%">10</span></div>
+<div class="sp-stage">Енд</div>
+<div class="sp-who"><i data-i="elytra"></i>Елітри з феєрверками<small>у піке швидше; міста Енду</small></div><div class="sp-track" title="Елітри з феєрверками: ~33+ блоків за секунду"><div class="sp-bar" style="width:55.00%"></div><span class="sp-val" style="left:55.00%">~33+</span></div>
+<div class="sp-who">Ранець із модулем орієнтації<small>схема з міст Енду</small></div><div class="sp-track" title="Ранець із модулем орієнтації: 40 блоків за секунду"><div class="sp-bar" style="width:66.67%"></div><span class="sp-val" style="left:66.67%">40</span></div>
+</div>
+<p class="speeds-key"><span><b></b>звичайна швидкість</span><span><b class="sp-more"></b>залежить від коня, ривок чи підйом</span><span>шкала — блоки за секунду</span></p>
+  <!-- /vp:speeds -->
   <p>1 блок за секунду — це 3,6 км/год. У Незері кожен блок дорівнює 8 блокам Верхнього світу, тож кінь чи рейки там у вісім разів «швидші».</p>
 
   <h2>Пішки й у воді</h2>
