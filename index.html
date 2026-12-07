@@ -312,6 +312,47 @@ table.kv th { text-align: left; white-space: nowrap; color: var(--muted); font-w
 .net-map .en { stroke: var(--sun); } .net-map .ox { stroke: var(--g-visual, #5fe0f0); }
 .net-map .oil { stroke: var(--faint); } .net-map .fuel { stroke: var(--warn); }
 .note-box { border-left: 3px solid var(--line); padding: 8px 12px; margin: 10px 0 16px; color: var(--muted); }
+/* vanilla */
+.vc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.vc-chips button { border: 1px solid var(--line); background: var(--chip); padding: 3px 10px; font-size: 13.5px; cursor: pointer; }
+.vc-chips button small { color: var(--faint); margin-left: 2px; }
+.vc-chips button[aria-pressed="true"] { background: var(--ink); color: var(--void); border-color: var(--ink); }
+.vc-chips button[aria-pressed="true"] small { color: inherit; opacity: .75; }
+.vc-grid { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17em), 1fr)); gap: 8px; }
+.vc-grid .vc { margin: 0; max-width: none; display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--rule); background: var(--panel); min-width: 0; }
+.vc-grid .vc[hidden] { display: none; }
+.vc-grid .vc > img.ico { width: 32px; height: 32px; flex: none; margin: 2px 0 0; }
+.vc-grid .vc > div { min-width: 0; }
+.vc-grid .vc b { display: block; font-size: 14px; line-height: 1.3; }
+.vc-grid .vc p { margin: 3px 0 0; font-size: 13.5px; line-height: 1.45; }
+.kb, .kb-legend { --kb-jei: #3366cc; --kb-atlas: #14866d; --kb-hwyla: #7b4fb8; --kb-build: #b25e00; --kb-misc: #72777d; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kb, :root:not([data-theme="light"]) .kb-legend { --kb-jei: #7fb0ff; --kb-atlas: #4fd1a5; --kb-hwyla: #c39bff; --kb-build: #ffb45c; --kb-misc: #8b9099; } }
+:root[data-theme="dark"] .kb, :root[data-theme="dark"] .kb-legend { --kb-jei: #7fb0ff; --kb-atlas: #4fd1a5; --kb-hwyla: #c39bff; --kb-build: #ffb45c; --kb-misc: #8b9099; }
+.kb-wrap { overflow-x: auto; margin: 12px 0 6px; }
+.kb { display: flex; gap: 14px; align-items: flex-start; min-width: 600px; }
+.kb-main { flex: 1 1 auto; display: grid; gap: 4px; }
+.kb-num { flex: 0 0 104px; display: grid; gap: 4px; margin-top: calc(2 * (30px + 4px)); }
+.kb-row { display: flex; gap: 4px; }
+.kb-k { flex: 1 1 0; min-width: 0; height: 30px; display: flex; align-items: center; justify-content: center; font: 500 11.5px var(--mono); color: var(--faint); border: 1px solid var(--rule); background: var(--panel); padding: 0 2px; white-space: nowrap; overflow: hidden; }
+.kb-k.on { color: var(--ink); font-weight: 700; cursor: pointer; border-color: var(--kc); background: color-mix(in srgb, var(--kc) 22%, var(--panel-solid)); box-shadow: inset 0 -3px 0 var(--kc); }
+.kb-k.on:hover, .kb-k.on.sel { background: color-mix(in srgb, var(--kc) 45%, var(--panel-solid)); }
+.g-jei { --kc: var(--kb-jei); } .g-atlas { --kc: var(--kb-atlas); } .g-hwyla { --kc: var(--kb-hwyla); } .g-build { --kc: var(--kb-build); } .g-misc { --kc: var(--kb-misc); }
+.kb-info { min-height: 3em; margin: 4px 0; padding: 6px 10px; border-left: 3px solid var(--line); background: var(--panel); font-size: 14px; }
+.kb-info .kb-g { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 6px; }
+.kb-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
+.kb-legend b { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; background: color-mix(in srgb, var(--kc) 22%, var(--panel-solid)); border: 1px solid var(--kc); box-shadow: inset 0 -3px 0 var(--kc); }
+details.kb-all { margin: 0 0 16px; }
+details.kb-all summary { cursor: pointer; color: var(--focus); font-size: 14px; }
+/* /vanilla */
+/* jetpack */
+details.sp-table { margin: 0 0 18px; }
+details.sp-table summary { cursor: pointer; color: var(--focus); font-size: 14px; }
+.jp-scale { display: flex; gap: 2px; margin: 8px 0 4px; font-size: 13px; line-height: 1.3; }
+.jp-z { flex: 1 1 0; min-width: 0; padding: 6px 8px; border-top: 6px solid var(--jc); background: color-mix(in srgb, var(--jc) 14%, var(--panel-solid)); }
+.jp-z b { display: block; font: 700 13px var(--mono); }
+.jp-z.ok { --jc: var(--ok); } .jp-z.mid { --jc: #c98a00; } .jp-z.bad { --jc: var(--warn); }
+.jp-key { font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
+/* /jetpack */
 /* speeds */
 .speeds { overflow-x: clip; margin: 14px 0 8px; display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 3px 12px; align-items: center; }
 .speeds .sp-axis { font: 500 11px var(--mono); color: var(--faint); position: relative; height: 16px; }
@@ -1252,30 +1293,11 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
 <article data-page="movement" data-title="Пересування">
   <div class="crumbs">Земля</div>
   <h1>Пересування</h1>
-  <p class="lead">Як швидко ти пересуваєшся, залежить від того, що вже здобув: на старті — човен і кінь, далі рейки й реактивний ранець, наприкінці — елітри й ранець із модулем орієнтації. Спершу таблиця швидкостей, нижче — кожен спосіб докладно.</p>
+  <p class="lead">Як швидко ти пересуваєшся, залежить від того, що вже здобув: на старті — човен і кінь, далі рейки й реактивний ранець, наприкінці — елітри й ранець із модулем орієнтації. Спершу графік швидкостей, нижче — кожен спосіб докладно.</p>
   <h2>Швидкості коротко</h2>
-  <div class="tbl"><table>
-    <tr><th>Спосіб</th><th>Блоків за секунду</th><th>Що треба</th></tr>
-    <tr><td>Пішки / біг / біг зі стрибками</td><td>4,3 / 5,6 / ~7</td><td>нічого</td></tr>
-    <tr><td>Плавання / спринт у воді</td><td>~2 / ~5,5</td><td>нічого</td></tr>
-    <tr><td><i data-i="boat"></i>Човен по воді</td><td>8</td><td>5 дощок</td></tr>
-    <tr><td><i data-i="saddle"></i>Кінь</td><td>5–14, у кожного своя</td><td>сідло з луту</td></tr>
-    <tr><td><i data-i="minecart"></i>Вагонетка на золотих рейках</td><td>8</td><td>залізо, золото</td></tr>
-    <tr><td>Зілля швидкості II</td><td>~7,8 бігом</td><td>Незер</td></tr>
-    <tr><td>Гак</td><td>ривок до ~40, у середньому 10–18</td><td>3 залізо й нитки</td></tr>
-    <tr><td><i data-i="trident"></i>Тризуб із «Тягуном»</td><td>ривок 30 / 45 / 60</td><td>тризуб з підводного храму</td></tr>
-    <tr><td><i data-i="ice"></i>Човен по льоду</td><td>~40</td><td>лід у холодних краях або утрамбований</td></tr>
-    <tr><td><i data-i="rail_highspeed"></i>Швидкісні рейки</td><td>~40</td><td>залізо, алмаз, лазурит</td></tr>
-    <tr><td>Реактивний ранець</td><td>вгору 15, у боки 2,5</td><td>сталь і батарея (Galacticraft)</td></tr>
-    <tr><td><i data-i="rocket_engine"></i>Прискорювачі бігу</td><td>~10</td><td>наголінники скафандра</td></tr>
-    <tr><td><i data-i="buggy_wheel"></i>Місячне багі</td><td>10</td><td>Місяць, ракетне паливо</td></tr>
-    <tr><td><i data-i="elytra"></i>Елітри з феєрверками</td><td>~33, у піке більше</td><td>міста Енду</td></tr>
-    <tr><td>Ранець із модулем орієнтації</td><td>40</td><td>схема з міст Енду</td></tr>
-    <tr><td><i data-i="ender_pearl"></i>Перлина Енду, короткі телепорти</td><td>миттєво</td><td>ендермени; астероїди</td></tr>
-  </table></div>
-  <h2>Що швидше на кожному етапі</h2>
+  
   <!-- vp:speeds -->
-<div class="speeds" role="img" aria-label="Швидкість кожного способу пересування в блоках за секунду, від старту до Енду. Точні числа — у таблиці вище.">
+<div class="speeds" role="img" aria-label="Швидкість кожного способу пересування в блоках за секунду, від старту до Енду. Точні числа — у таблиці нижче.">
 <div></div><div class="sp-axis"><span style="left:0.00%">0</span><span style="left:16.67%">10</span><span style="left:33.33%">20</span><span style="left:50.00%">30</span><span style="left:66.67%">40</span><span style="left:83.33%">50</span><span style="left:100.00%">60</span></div>
 <div class="sp-stage">Старт</div>
 <div class="sp-who">Пішки<small>нічого</small></div><div class="sp-track" title="Пішки: 4,3 блоків за секунду"><div class="sp-bar" style="width:7.17%"></div><span class="sp-val" style="left:7.17%">4,3</span></div>
@@ -1302,6 +1324,27 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
 <p class="speeds-key"><span><b></b>звичайна швидкість</span><span><b class="sp-more"></b>залежить від коня, ривок чи підйом</span><span>шкала — блоки за секунду</span></p>
   <!-- /vp:speeds -->
   <p>1 блок за секунду — це 3,6 км/год. У Незері кожен блок дорівнює 8 блокам Верхнього світу, тож кінь чи рейки там у вісім разів «швидші».</p>
+  <details class="sp-table"><summary>Точні числа таблицею</summary>
+  <div class="tbl"><table>
+    <tr><th>Спосіб</th><th>Блоків за секунду</th><th>Що треба</th></tr>
+    <tr><td>Пішки / біг / біг зі стрибками</td><td>4,3 / 5,6 / ~7</td><td>нічого</td></tr>
+    <tr><td>Плавання / спринт у воді</td><td>~2 / ~5,5</td><td>нічого</td></tr>
+    <tr><td><i data-i="boat"></i>Човен по воді</td><td>8</td><td>5 дощок</td></tr>
+    <tr><td><i data-i="saddle"></i>Кінь</td><td>5–14, у кожного своя</td><td>сідло з луту</td></tr>
+    <tr><td><i data-i="minecart"></i>Вагонетка на золотих рейках</td><td>8</td><td>залізо, золото</td></tr>
+    <tr><td>Зілля швидкості II</td><td>~7,8 бігом</td><td>Незер</td></tr>
+    <tr><td>Гак</td><td>ривок до ~40, у середньому 10–18</td><td>3 залізо й нитки</td></tr>
+    <tr><td><i data-i="trident"></i>Тризуб із «Тягуном»</td><td>ривок 30 / 45 / 60</td><td>тризуб з підводного храму</td></tr>
+    <tr><td><i data-i="ice"></i>Човен по льоду</td><td>~40</td><td>лід у холодних краях або утрамбований</td></tr>
+    <tr><td><i data-i="rail_highspeed"></i>Швидкісні рейки</td><td>~40</td><td>залізо, алмаз, лазурит</td></tr>
+    <tr><td>Реактивний ранець</td><td>вгору 15, у боки 2,5</td><td>сталь і батарея (Galacticraft)</td></tr>
+    <tr><td><i data-i="rocket_engine"></i>Прискорювачі бігу</td><td>~10</td><td>наголінники скафандра</td></tr>
+    <tr><td><i data-i="buggy_wheel"></i>Місячне багі</td><td>10</td><td>Місяць, ракетне паливо</td></tr>
+    <tr><td><i data-i="elytra"></i>Елітри з феєрверками</td><td>~33, у піке більше</td><td>міста Енду</td></tr>
+    <tr><td>Ранець із модулем орієнтації</td><td>40</td><td>схема з міст Енду</td></tr>
+    <tr><td><i data-i="ender_pearl"></i>Перлина Енду, короткі телепорти</td><td>миттєво</td><td>ендермени; астероїди</td></tr>
+  </table></div>
+  </details>
 
   <h2>Пішки й у воді</h2>
   <ul>
@@ -1352,15 +1395,33 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
   </ul>
 
   <h2>Реактивний ранець</h2>
-  <p><b>Реактивний ранець</b> (джетпак) — головний спосіб <b>швидко піднятися вгору</b>. Крафтиться із земних матеріалів: сталевий нагрудник, сталеві пластини, батарея, кисневі труби, паливні каністри й алюмінієвий дріт. Працює на електриці: усередині гравітаційний привід, тож він не викидає ні повітря, ні вогню й тягне на будь-якій планеті з тяжінням, з повітрям чи без (на космічній станції — ні).</p>
+  <!-- vp:jetpack -->
+  <p><b>Реактивний ранець</b> (джетпак) — головний спосіб <b>швидко піднятися вгору</b>. Крафтиться із земних матеріалів: сталевий нагрудник, сталеві пластини, батарея, кисневі труби, паливні каністри й алюмінієвий дріт. Усередині гравітаційний привід на електриці: він не викидає ні повітря, ні вогню й тягне на будь-якій планеті з тяжінням, з повітрям чи без (на космічній станції — ні).</p>
+  <div class="vp-figs"><figure class="net-fig"><div class="net-wrap"><svg class="net-map sec ip vp" viewBox="0 0 340 230" role="img" aria-label="Реактивний ранець без модуля: Пробіл угору, Shift униз, W A S D повільно в боки"><defs><marker id="vpJ1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<circle class="who" cx="170" cy="92" r="9"/><path class="who" d="M170 101 V132 M170 110 l12 10 M170 110 l-12 10 M170 132 l-8 22 M170 132 l8 22"/><rect class="metal" x="154" y="104" width="9" height="22"/>
+<path class="flow" d="M170 76 V30" marker-end="url(#vpJ1)"/>
+<text class="lbl2" x="182" y="34">Пробіл</text><text class="tag" x="182" y="50">угору, до 15 бл/с</text>
+<path class="flow" d="M170 160 V204" marker-end="url(#vpJ1)"/>
+<text class="lbl2" x="182" y="196">Shift</text><text class="tag" x="182" y="212">униз</text>
+<path class="flow2" d="M146 128 H100" marker-end="url(#vpJ1)"/><path class="flow2" d="M194 128 H240" marker-end="url(#vpJ1)"/>
+<text class="lbl2" x="248" y="124">W A S D</text><text class="tag" x="248" y="140">2,5 бл/с,</text><text class="tag" x="248" y="155">як у воді</text>
+<text class="tag" x="8" y="20">нічого не тиснеш —</text><text class="tag" x="8" y="35">висиш на місці</text>
+</svg></div><figcaption><b>Сам ранець</b> тягне лише вгору й униз. Стрибни й тримай <kbd>Пробіл</kbd>: на верхівці стрибка ранець підхоплює тебе. У боки рухаєшся, як у воді, і заряд на це не йде.</figcaption></figure><figure class="net-fig"><div class="net-wrap"><svg class="net-map sec ip vp" viewBox="0 0 340 230" role="img" aria-label="Ранець із модулем орієнтації: від 6 блоків за секунду летить туди, куди дивишся, до 40"><defs><marker id="vpJ2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<circle class="who" cx="170" cy="92" r="9"/><path class="who" d="M170 101 V132 M170 110 l12 10 M170 110 l-12 10 M170 132 l-8 22 M170 132 l8 22"/><rect class="metal" x="154" y="104" width="9" height="22"/>
+<path class="sight" d="M176 90 L330 40"/>
+<path class="flow" d="M190 112 L320 70" marker-end="url(#vpJ2)"/>
+<text class="lbl2" x="196" y="140">куди дивишся,</text><text class="tag" x="196" y="156">до 40 бл/с</text>
+<text class="tag" x="8" y="186"><tspan class="lbl2">W</tspan> чи <tspan class="lbl2">Пробіл</tspan> — швидше</text>
+<text class="tag" x="8" y="204"><tspan class="lbl2">S</tspan> чи <tspan class="lbl2">Shift</tspan> — гальмувати</text>
+<text class="tag" x="8" y="222"><tspan class="lbl2">ліва Alt</tspan> — роззирнутися, курс тримається</text>
+<text class="tag" x="8" y="20">W A S D штовхають уздовж землі,</text><text class="tag" x="8" y="35">від 6 бл/с ранець летить за поглядом</text>
+</svg></div><figcaption><b>З модулем орієнтації</b> — справжній політ. Модуль збирають на верстаку NASA за схемою зі скринь міст Енду й ставлять у нагрудник на модифікаційному столі.</figcaption></figure></div>
   <ul>
-    <li>Стрибни й тримай <kbd>Пробіл</kbd>: на верхівці стрибка ранець підхоплює тебе й тримає. Далі <kbd>Пробіл</kbd> — угору (на Землі до 15 блоків за секунду), <kbd>Shift</kbd> — униз, нічого не тиснеш — висиш на одній висоті.</li>
-    <li>Сам ранець тягне лише вгору й униз. У боки рухаєшся повільно, як у воді: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> пливеш 2,5 блока за секунду, і заряд на це не йде.</li>
-    <li><b>Модуль орієнтації</b> дає справжній політ: <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> штовхають уздовж землі, а від 6 блоків за секунду ранець летить туди, куди дивишся, до 40 блоків за секунду. <kbd>W</kbd> чи <kbd>Пробіл</kbd> — швидше, <kbd>S</kbd> чи <kbd>Shift</kbd> — гальмувати. Затисни ліву <kbd>Alt</kbd>, щоб тримати курс і роззирнутися. Модуль збирається на верстаку NASA за схемою, яка трапляється лише в скринях міст Енду, і ставиться в нагрудник на модифікаційному столі.</li>
-    <li>Заряд іде на висіння й підйом, а спуск і гальмування трохи його повертають. Повної батареї вистачає приблизно на 17 хвилин висіння на Землі. Якщо батарея сяде в польоті, ранець ще планує на крилах.</li>
-    <li>Поки ранець працює, падіння не шкодить, але жорстке приземлення (швидше за 12 блоків за секунду) ранить.</li>
-    <li><b>Не врізайся.</b> Удар об блок швидше за 20 блоків за секунду розряджає батарею до нуля. Що повніша батарея й більша швидкість, то вірогідніше ранець вибухне: він зникає, ламає блоки довкола, а власник отримує дуже сильну, часто смертельну шкоду.</li>
+    <li><b>Заряд</b> іде на висіння й підйом, а спуск і гальмування трохи його повертають. Повної батареї вистачає приблизно на <b>17 хвилин</b> висіння на Землі. Якщо батарея сяде в польоті, ранець ще планує на крилах.</li>
   </ul>
+  <h3>Не врізайся</h3>
+  <div class="jp-scale" role="img" aria-label="Швидкість удару об землю чи блок: до 12 блоків за секунду безпечно, 12–20 ранить, понад 20 батарея розряджається до нуля й ранець може вибухнути"><div class="jp-z ok" style="flex-grow:12"><b>до 12</b>падіння не шкодить</div><div class="jp-z mid" style="flex-grow:8"><b>12–20</b>жорстке приземлення ранить</div><div class="jp-z bad" style="flex-grow:14"><b>понад 20</b>батарея в нуль, ранець може вибухнути</div></div><p class="jp-key">Швидкість удару об землю чи блок, блоків за секунду. Що повніша батарея й більша швидкість, то вірогідніший вибух: ранець зникає, ламає блоки довкола, а власник отримує дуже сильну, часто смертельну шкоду.</p>
+  <!-- /vp:jetpack -->
 
   <h2>Модулі скафандра</h2>
   <p><b>Модулі скафандра</b> ставлять на модифікаційному столі. <b>Реактивний ранець</b> вбудовується в нагрудник і працює, поки в нагруднику є заряд. <i data-i="rocket_engine"></i><b>Прискорювачі бігу</b> (з двох прискорювачів 1-го рівня) майже вдвічі пришвидшують біг по землі, до 10 блоків за секунду, поки тримаєш <kbd>W</kbd>. <i data-i="piston"></i><b>Високий стрибок</b> (із поршня) дає стрибок удвічі вищий. <b>Збільшений крок</b> (з кульки слизу) дає заходити на блок без стрибка. Докладніше — на сторінці <a href="#space-survival">«Виживання в космосі»</a>.</p>
@@ -1458,34 +1519,26 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
   <div class="crumbs">Земля</div>
   <h1>Ванілла+ і дрібниці</h1>
   <p class="lead">Дрібні покращення з Quark, Charm, Future MC та інших модів: інвентар, чари, хитрощі, тварини й усе інше. Будівництво й редстоун, пересування, світ і моби — на своїх сторінках.</p>
-  <h2>Картинки на табличках</h2>
-  <ol>
-    <li>Натисни <kbd>X</kbd> (клавіша SignPicture).</li>
-    <li>Встав посилання на картинку або натисни «Вивантажити» й вибери файл з комп'ютера.</li>
-    <li>Натисни «Розташувати» й постав табличку.</li>
-  </ol>
-  <p>Довгі посилання (e621, Discord) і файли з комп'ютера зберігаються на сервері збірки, а на табличку йде коротке посилання. Великі картинки зменшуються до 1024 пікселів, WebP перетворюється на PNG чи JPG. Ліміти: 16 МБ на файл і 30 картинок на годину.</p>
-  <h2>Разом</h2>
-  <ul>
-    <li><b>Ліжко на двох:</b> в одному ліжку можуть спати двоє гравців, а то й більше.</li>
-    <li><b>Кінь на двох:</b> другий гравець сідає позаду (ПКМ по коню). Кермує передній, задній може розвернутися й відкрити інвентар. Так само з ослами й мулами.</li>
-    <li><b>Скіни:</b> <code>/skin</code> у чаті.</li>
-  </ul>
-  <h2>Інвентар і керування</h2>
-  <ul>
-    <li><b>Сортування</b> кнопкою в інвентарі та скринях: за категоріями (їжа — за ситністю, інструменти — за якістю). Кнопка <b>«Викласти в скрині поруч»</b> розкладає речі по найближчих скринях. Улюблені речі (<kbd>Ctrl</kbd>+клік) не сортуються й не викладаються.</li>
-    <li><b>Відновлення інструмента:</b> зламаний інструмент одразу замінюється таким самим з інвентаря.</li>
-    <li><kbd>Shift</kbd>+ПКМ переносить предмет у сітку крафту. <kbd>Z</kbd> відкриває розширену панель. <kbd>F</kbd> працює й в інвентарі. <kbd>Shift</kbd>+<kbd>T</kbd> показує предмет у чаті.</li>
-    <li>Предмет кладеться в шалкер просто в інвентарі. Уміст шалкера, вміст карти й ситність їжі видно при наведенні, а пошук у скрині затемнює все зайве.</li>
-    <li><i data-i="trapped_bow"></i><b>Стріли:</b> поки цілишся з лука, колесо миші перемикає тип стріл.</li>
-    <li><b>Скрині в човнах</b>, <i data-i="backpack"></i><b>рюкзаки</b> (купуються в чинбаря, відкриваються ПКМ) і <i data-i="horse_whistle"></i><b>свисток для коня</b>: кличе твого прирученого коня з відстані до 64 блоків, якщо на ньому ніхто не сидить і він не на прив'язі.</li>
-    <li><i data-i="holding_totem"></i><b>Тотем утримування</b> з'являється на місці смерті й тримає речі. Забрати їх може будь-який гравець, ударивши тотем кілька разів. Якщо загинути вдруге, тотем розсипається, а від смерті в PvP він не з'являється. <i data-i="totem"></i><b>Тотем безсмертя</b> рятує з будь-якого місця в інвентарі, не лише з руки.</li>
-    <li><b>Старовинний атлас</b> — карта, що сама позначає споруди.</li>
-    <li>Предмет на землі починає блимати за 10 секунд до зникнення.</li>
-    <li><b>Ванільної книги рецептів немає</b> — рецепти шукай у JEI (див. <a href="#discovery">«Рецепти й JEI»</a>).</li>
-  </ul>
-  <h3>Клавіші збірки</h3>
-  <p>Так їх призначено у збірці. Змінити можна в налаштуваннях керування або в майстрі клавіш (<kbd>F7</kbd>): він показує клавіатуру й підсвічує конфлікти.</p>
+  <!-- vp:vanilla -->
+  <h2>Клавіші збірки</h2>
+  <p>Підсвічені клавіші призначені у збірці. Змінити їх можна в налаштуваннях керування або в майстрі клавіш (<kbd>F7</kbd>).</p>
+<div class="kb-wrap"><div class="kb" role="group" aria-label="Клавіатура з клавішами збірки">
+<div class="kb-main">
+<div class="kb-row"><span class="kb-k">Esc</span><span class="kb-k">F1</span><button type="button" class="kb-k on g-misc" title="F2 — скриншот; переглянути їх можна кнопкою в меню паузи" data-a="[[&quot;misc&quot;, &quot;F2&quot;, &quot;скриншот; переглянути їх можна кнопкою в меню паузи&quot;]]">F2</button><button type="button" class="kb-k on g-misc" title="F3+F4 — перемикач режимів гри" data-a="[[&quot;misc&quot;, &quot;F3+F4&quot;, &quot;перемикач режимів гри&quot;]]">F3</button><button type="button" class="kb-k on g-misc" title="F3+F4 — перемикач режимів гри" data-a="[[&quot;misc&quot;, &quot;F3+F4&quot;, &quot;перемикач режимів гри&quot;]]">F4</button><span class="kb-k">F5</span><span class="kb-k">F6</span><button type="button" class="kb-k on g-misc" title="F7 — майстер клавіш: показує клавіатуру й підсвічує конфлікти, тут же можна перепризначити" data-a="[[&quot;misc&quot;, &quot;F7&quot;, &quot;майстер клавіш: показує клавіатуру й підсвічує конфлікти, тут же можна перепризначити&quot;]]">F7</button><button type="button" class="kb-k on g-jei" title="F8 — JEI: закладка на предмет під курсором" data-a="[[&quot;jei&quot;, &quot;F8&quot;, &quot;JEI: закладка на предмет під курсором&quot;]]">F8</button><button type="button" class="kb-k on g-jei" title="F9 — JEI: пауза перебору варіантів рецепта" data-a="[[&quot;jei&quot;, &quot;F9&quot;, &quot;JEI: пауза перебору варіантів рецепта&quot;]]">F9</button><span class="kb-k">F10</span><span class="kb-k">F11</span><span class="kb-k">F12</span></div>
+<div class="kb-row"><span class="kb-k">`</span><span class="kb-k">1</span><span class="kb-k">2</span><span class="kb-k">3</span><span class="kb-k">4</span><span class="kb-k">5</span><span class="kb-k">6</span><span class="kb-k">7</span><span class="kb-k">8</span><span class="kb-k">9</span><span class="kb-k">0</span><button type="button" class="kb-k on g-misc" title="− — зум: віддалити" data-a="[[&quot;misc&quot;, &quot;−&quot;, &quot;зум: віддалити&quot;]]">-</button><button type="button" class="kb-k on g-misc" title="= — зум: наблизити" data-a="[[&quot;misc&quot;, &quot;=&quot;, &quot;зум: наблизити&quot;]]">=</button><button type="button" class="kb-k on g-jei" style="flex-grow:2" title="Backspace — JEI: назад" data-a="[[&quot;jei&quot;, &quot;Backspace&quot;, &quot;JEI: назад&quot;]]">Bksp</button></div>
+<div class="kb-row"><span class="kb-k" style="flex-grow:1.5">Tab</span><span class="kb-k">Q</span><span class="kb-k">W</span><span class="kb-k">E</span><button type="button" class="kb-k on g-jei" title="R — JEI: рецепт предмета під курсором" data-a="[[&quot;jei&quot;, &quot;R&quot;, &quot;JEI: рецепт предмета під курсором&quot;]]">R</button><button type="button" class="kb-k on g-misc" title="Shift+T — показати предмет у чаті" data-a="[[&quot;misc&quot;, &quot;Shift+T&quot;, &quot;показати предмет у чаті&quot;]]">T</button><button type="button" class="kb-k on g-atlas" title="Y — відкрити атлас" data-a="[[&quot;atlas&quot;, &quot;Y&quot;, &quot;відкрити атлас&quot;]]">Y</button><button type="button" class="kb-k on g-jei" title="U — JEI: де використовується предмет під курсором" data-a="[[&quot;jei&quot;, &quot;U&quot;, &quot;JEI: де використовується предмет під курсором&quot;]]">U</button><span class="kb-k">I</span><button type="button" class="kb-k on g-jei" title="Ctrl+O — JEI: сховати чи показати список предметів" data-a="[[&quot;jei&quot;, &quot;Ctrl+O&quot;, &quot;JEI: сховати чи показати список предметів&quot;]]">O</button><span class="kb-k">P</span><button type="button" class="kb-k on g-atlas" title="[ — в атласі: сховати мітки" data-a="[[&quot;atlas&quot;, &quot;[&quot;, &quot;в атласі: сховати мітки&quot;]]">[</button><button type="button" class="kb-k on g-atlas" title="] — в атласі: додати мітку" data-a="[[&quot;atlas&quot;, &quot;]&quot;, &quot;в атласі: додати мітку&quot;]]">]</button><button type="button" class="kb-k on g-atlas" style="flex-grow:1.5" title="\ — в атласі: видалити мітку" data-a="[[&quot;atlas&quot;, &quot;\\&quot;, &quot;в атласі: видалити мітку&quot;]]">\</button></div>
+<div class="kb-row"><span class="kb-k" style="flex-grow:1.8">Caps</span><span class="kb-k">A</span><span class="kb-k">S</span><span class="kb-k">D</span><button type="button" class="kb-k on g-jei" title="Ctrl+F — JEI: пошук. Префікси: @ мод, # підказка, $ словник руд, % вкладка; F — предмет у другу руку, працює й в інвентарі" data-a="[[&quot;jei&quot;, &quot;Ctrl+F&quot;, &quot;JEI: пошук. Префікси: @ мод, # підказка, $ словник руд, % вкладка&quot;], [&quot;misc&quot;, &quot;F&quot;, &quot;предмет у другу руку, працює й в інвентарі&quot;]]">F</button><span class="kb-k">G</span><span class="kb-k">H</span><span class="kb-k">J</span><span class="kb-k">K</span><span class="kb-k">L</span><button type="button" class="kb-k on g-atlas" title="; — панель координат, біому й часу під мінікартою" data-a="[[&quot;atlas&quot;, &quot;;&quot;, &quot;панель координат, біому й часу під мінікартою&quot;]]">;</button><span class="kb-k">'</span><span class="kb-k" style="flex-grow:2.2">Enter</span></div>
+<div class="kb-row"><span class="kb-k" style="flex-grow:2.3">Shift</span><button type="button" class="kb-k on g-build" title="Z — розширена панель" data-a="[[&quot;build&quot;, &quot;Z&quot;, &quot;розширена панель&quot;]]">Z</button><button type="button" class="kb-k on g-build" title="X — картинка на табличці" data-a="[[&quot;build&quot;, &quot;X&quot;, &quot;картинка на табличці&quot;]]">X</button><button type="button" class="kb-k on g-misc" title="C — зум, поки тримаєш" data-a="[[&quot;misc&quot;, &quot;C&quot;, &quot;зум, поки тримаєш&quot;]]">C</button><button type="button" class="kb-k on g-atlas" title="V — атлас Atlas Extras" data-a="[[&quot;atlas&quot;, &quot;V&quot;, &quot;атлас Atlas Extras&quot;]]">V</button><button type="button" class="kb-k on g-build" title="B — автострибок увімкнути чи вимкнути" data-a="[[&quot;build&quot;, &quot;B&quot;, &quot;автострибок увімкнути чи вимкнути&quot;]]">B</button><button type="button" class="kb-k on g-build" title="N — зафіксувати напрямок блоків, що ставляться" data-a="[[&quot;build&quot;, &quot;N&quot;, &quot;зафіксувати напрямок блоків, що ставляться&quot;]]">N</button><span class="kb-k">M</span><button type="button" class="kb-k on g-atlas" title=", — в атласі: стежити за гравцем" data-a="[[&quot;atlas&quot;, &quot;,&quot;, &quot;в атласі: стежити за гравцем&quot;]]">,</button><span class="kb-k">.</span><span class="kb-k">/</span><span class="kb-k" style="flex-grow:2.7">Shift</span></div>
+<div class="kb-row"><span class="kb-k" style="flex-grow:1.5">Ctrl</span><span class="kb-k" style="flex-grow:1.5">Alt</span><span class="kb-k" style="flex-grow:7">Пробіл</span><span class="kb-k" style="flex-grow:1.5">Alt</span><span class="kb-k" style="flex-grow:1.5">Ctrl</span></div>
+</div><div class="kb-num" aria-label="Цифрова клавіатура">
+<div class="kb-row"><span class="kb-k">7</span><span class="kb-k">8</span><span class="kb-k">9</span></div>
+<div class="kb-row"><button type="button" class="kb-k on g-hwyla" title="цифрова 4 — Hwyla: використання блока в JEI" data-a="[[&quot;hwyla&quot;, &quot;цифрова 4&quot;, &quot;Hwyla: використання блока в JEI&quot;]]">4</button><span class="kb-k">5</span><span class="kb-k">6</span></div>
+<div class="kb-row"><button type="button" class="kb-k on g-hwyla" title="цифрова 1 — Hwyla: показати чи сховати підказку про блок" data-a="[[&quot;hwyla&quot;, &quot;цифрова 1&quot;, &quot;Hwyla: показати чи сховати підказку про блок&quot;]]">1</button><span class="kb-k">2</span><button type="button" class="kb-k on g-hwyla" title="цифрова 3 — Hwyla: рецепт блока в JEI" data-a="[[&quot;hwyla&quot;, &quot;цифрова 3&quot;, &quot;Hwyla: рецепт блока в JEI&quot;]]">3</button></div>
+<div class="kb-row"><button type="button" class="kb-k on g-hwyla" style="flex-grow:2" title="цифрова 0 — Hwyla: налаштування" data-a="[[&quot;hwyla&quot;, &quot;цифрова 0&quot;, &quot;Hwyla: налаштування&quot;]]">0</button><span class="kb-k">.</span></div>
+</div></div></div>
+<p class="kb-info" aria-live="polite">Наведи чи натисни підсвічену клавішу.</p>
+<p class="kb-legend"><span><b class="g-jei"></b>JEI</span><span><b class="g-atlas"></b>Атлас</span><span><b class="g-hwyla"></b>Hwyla</span><span><b class="g-build"></b>Будова</span><span><b class="g-misc"></b>Інше</span></p>
+  <details class="kb-all"><summary>Усі клавіші списком</summary>
   <div class="tbl"><table>
     <thead><tr><th>Клавіша</th><th>Що робить</th></tr></thead>
     <tbody>
@@ -1501,70 +1554,90 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
       <tr><td><kbd>F2</kbd></td><td>скриншот; переглянути їх можна кнопкою в меню паузи</td></tr>
     </tbody>
   </table></div>
-
-  <h2>Чари й ковадло</h2>
-  <ul data-icons="enchanting_table ancient_tome rune enchanted_book experience_bottle witch_hat"></ul>
-  <ul>
-    <li><i data-i="enchanting_table"></i><b>Матриця чарів:</b> стіл зачарування збирає чари з частин, які ти розкладаєш на сітці. Частини коштують лазурит і досвід.</li>
-    <li><i data-i="ancient_tome"></i><b>Древні фоліанти</b> трапляються в підземеллях і бібліотеках фортець. Фоліант із зачарованою книгою того самого чару на ковадлі дає книгу на рівень вище за максимум. Це коштує 35 рівнів, і ще 35 — накласти її на предмет.</li>
-    <li><i data-i="rune"></i><b>Кольорові руни</b> з кристалевих печер фарбують сяйво чарів на предметі.</li>
-    <li><i data-i="enchanted_book"></i><b>Нові чари:</b> «Магнетизм» — інструмент сам збирає дроп; «Порятунок» — зношений предмет не зникає, а падає під ноги, щоб його можна було полагодити (не в лаві!); книга «Зняття прокляття» на ковадлі знімає прокляття з предмета.</li>
-    <li><b>Нові прокляття</b> (незграбності, шкоди, переслідування, іржі) накладає <a href="#mobs">Примара</a> своїм дотиком. Чаклунська шапка від цього захищає.</li>
-    <li><i data-i="experience_bottle"></i><b>На ковадлі:</b> зачарована книга й порожні скляні колби дають пляшечки чар (досвіду). Чари з предмета можна перенести в порожню книгу: вони слабшають, а предмет зникає. Предмет із барвником отримує кольорову назву (3 рівні).</li>
-    <li>Ремонт і фарбування елітр — на сторінці <a href="#end">«Шлях до Енду»</a>.</li>
-  </ul>
-
-  <h2>Хитрощі</h2>
-  <ul>
-    <li><b>Сон:</b> ніч минає, коли сплять усі гравці, крім відсутніх (хто не рухається дві хвилини).</li>
-    <li><b>Двері:</b> сусідні двері відчиняються разом, а стукати в двері голосніше, ніж ламати.</li>
-    <li><b>Драбини:</b> ставляться вниз клацанням по нижній, а якщо дивитися вниз, спускаєшся швидше.</li>
-    <li><b>Збір урожаю ПКМ</b> по стиглій рослині одразу пересаджує її. Мотика косить траву й збирає врожай на площі до 5×5 — що краща мотика, то ширше.</li>
-    <li><b>Сокира</b> рубає листя, <b>лопата</b> робить стежку з бруду й знімає шари снігу, <b>кайло</b> швидше ламає поршні.</li>
-    <li><b>Табличку</b> можна редагувати ПКМ. <i data-i="armor_stand"></i><b>Стійка для броні</b> має руки й тримає зброю, а <kbd>Shift</kbd>+ПКМ міняє твою броню на її.</li>
-    <li><b>Крафт:</b> кам'яні інструменти з будь-якого каменю чи кременю, сходи по 8, плити назад у блок, блок глини на 4 глини, будь-яку вовну можна перефарбувати. <i data-i="glass_shard"></i><b>Скло</b> розбивається на уламки (з Вдачею — більше), а 4 уламки складаються назад у блок.</li>
-    <li><b>Хвіртка з незерської цегли:</b> блоки пекельної цегли замість дощок і огорожі з пекельної цегли замість паличок, виходить 2.</li>
-    <li><b>Піч</b> приймає лише те, що можна переплавити, і віддає більше самородків за залізні й золоті речі. Смолоскип у печі переплавляє 2 предмети.</li>
-    <li><i data-i="gold_hoe"></i><b>Золоті інструменти</b> міцніші й швидші, ніж у звичайній грі.</li>
-    <li><i data-i="beacon_compass"></i><b>Компас</b> прив'язується до маяка (<kbd>Shift</kbd>+ПКМ по маяку).</li>
-    <li><b>Падіння на губку</b> зменшує шкоду. Мокра губка, поставлена в Незері, висихає сама.</li>
-    <li>Із <b>кавуна</b> ножицями можуть випасти всі 9 скибок. <b>Шкіряна броня</b> під зіллям невидимості теж невидима.</li>
-    <li>Платівка в програвачі вимикає фонову музику. <kbd>F3</kbd>+<kbd>F4</kbd> відкриває перемикач режимів гри.</li>
-    <li><b>Стрибучість II</b> і вища дає змогу заходити на блок без стрибка. <b>Блок слизу</b> відкидає й збоку, і предмети теж. <b>Кальмари</b>, коли їх б'ють, пускають чорнило, що засліплює.</li>
-    <li>Блок у вагонетку ставиться ПКМ, без окремого крафту. Дихання дракона не лишає колби під час варіння й кидається.</li>
-  </ul>
-
-  <h2>Тварини</h2>
-  <ul>
-    <li><b>Приручені тварини</b> не отримують прямої шкоди від гравців і лікуються біля маяка з регенерацією. Собак і котів можна гладити (<kbd>Shift</kbd>+ПКМ).</li>
-    <li><b>Вовки</b> носять броню й скрині, а вовки й коти з'являються з різними забарвленнями.</li>
-    <li><b>Кури</b> скидають пір'я й стрижуться ножицями. <b>Вівці</b> у вовні краще захищені. <b>Малі зомбі</b> горять на сонці.</li>
-    <li><b>Залізний голем</b> тріскається від ран і лагодиться залізним злитком.</li>
-    <li>Тварини самі їдять корм із землі, а нероб серед жителів більше немає.</li>
-    <li><b>Отруйна картопля</b>, згодована малюкові тварини, може його отруїти — і тоді він ніколи не виросте.</li>
-    <li><i data-i="slime_bucket"></i><b>Слиз у відро:</b> ПКМ відром по маленькому слизу. У слизовому чанку він стрибає у відрі, а ПКМ по блоку випускає його назад.</li>
-  </ul>
-
-  <h2>Марнославство</h2>
-  <ul>
-    <li><b>Вітрило</b> зі стягу на човні (ПКМ), <b>фарбовані елітри</b>, <b>кольорові назви</b> предметів.</li>
-    <li><i data-i="fireworks"></i><b>Копія феєрверка:</b> порожній феєрверк, скрафчений із готовим, стає його копією, а оригінал лишається.</li>
-    <li><b>Сісти</b> можна на сходи (ПКМ). <i data-i="witch_hat"></i><b>Чаклунська шапка</b> трохи захищає й зменшує шкоду від відьом.</li>
-  </ul>
-
-  <h2>Різне</h2>
-  <ul data-icons="pickarang arrow_ender arrow_explosive arrow_torch trowel composter trident nautilus_shell crab_shell record_otherside"></ul>
-  <ul>
-    <li><i data-i="pickarang"></i><b>Підбиранг</b> — кайло-бумеранг: летить, ламає, у що влучить, і повертається з дропом. Крафтиться з діамантовим серцем камнелиса, зачаровується на Незламність, Вдачу й Шовковий дотик.</li>
-    <li><b>Нові стріли:</b> <i data-i="arrow_ender"></i>ендер стріла (стріла й перлина Енду) переносить, як перлина, але далі; <i data-i="arrow_explosive"></i>вибухова (стріла й 2 пороху) вибухає; <i data-i="arrow_torch"></i>факельна стріла (стріла й смолоскип) ставить смолоскип, куди влучить.</li>
-    <li><b>Нові зілля:</b> квапливості (з кристалів призмарину), стійкості (з ендер біотиту), втоми (квапливість із ферментованим павучим оком), <i data-i="crab_shell"></i>стабільності (з крабового панцира: удари, стріли й вибухи відкидають удвічі слабше) і бачення загрози (зі сяйвогриба): під ним темні місця, де можуть з'явитися монстри, іскрять.</li>
-    <li><b>Колозабуд:</b> блок можна поставити під той, на якому стоїш, — подивись зверху на його нижню грань, і біля прицілу з'явиться рамка. <kbd>N</kbd> фіксує напрямок блоків, що ставляться.</li>
-    <li><b>Нотні блоки:</b> власне меню налаштування, а з головою моба зверху грають його звук.</li>
-    <li><b>Пил світлокаменю й порох</b> кладуться на землю. <b>Крихітна картоплинка</b> говорить, якщо її назвати.</li>
-    <li>Сніговий голем із гарбузом і ім'ям, якого вбила відьма, кидає голову гравця. Іменована голова, поставлена на землю, зберігає своє ім'я.</li>
-    <li><i data-i="composter"></i><b>Компостер</b> перетворює рослини з усіх модів збірки на кісткове борошно.</li>
-    <li><i data-i="trident"></i><b>Тризуб</b> лежить у сховищі <a href="#structures">підводного храму</a> — приблизно в кожному третьому-четвертому храмі. Його кидають, а чари дають повернення після кидка, блискавку в грозу, ривок у воді чи під дощем і додаткову шкоду морським мобам. <i data-i="nautilus_shell"></i><b>Оболонку наутилуса</b> можна виловити як скарб, а <i data-i="record_otherside"></i><b>музична платівка</b> «otherside» (Lena Raine) зрідка трапляється в скринях підземель і фортець.</li>
-  </ul>
+  </details>
+  <h2>Картинки на табличках</h2>
+  <ol>
+    <li>Натисни <kbd>X</kbd> (клавіша SignPicture).</li>
+    <li>Встав посилання на картинку або натисни «Вивантажити» й вибери файл з комп'ютера.</li>
+    <li>Натисни «Розташувати» й постав табличку.</li>
+  </ol>
+  <p>Довгі посилання (e621, Discord) і файли з комп'ютера зберігаються на сервері збірки, а на табличку йде коротке посилання. Великі картинки зменшуються до 1024 пікселів, WebP перетворюється на PNG чи JPG. Ліміти: 16 МБ на файл і 30 картинок на годину.</p>
+  <h2>Усі дрібниці</h2>
+<div class="vc-chips" role="group" aria-label="Тема">
+<button type="button" data-t="" aria-pressed="true">Усе <small>62</small></button>
+<button type="button" data-t="inv" aria-pressed="false">Інвентар <small>9</small></button>
+<button type="button" data-t="home" aria-pressed="false">Побут <small>9</small></button>
+<button type="button" data-t="tools" aria-pressed="false">Інструменти й крафт <small>12</small></button>
+<button type="button" data-t="magic" aria-pressed="false">Чари <small>6</small></button>
+<button type="button" data-t="fight" aria-pressed="false">Бій і зілля <small>8</small></button>
+<button type="button" data-t="animals" aria-pressed="false">Тварини <small>9</small></button>
+<button type="button" data-t="fun" aria-pressed="false">Прикраси й забавки <small>9</small></button>
+</div>
+<ul class="vc-grid">
+<li class="vc" data-t="inv"><i data-i="hopper"></i><div><b>Сортування</b><p>Кнопка в інвентарі й скринях: за категоріями, їжа — за ситністю, інструменти — за якістю. «Викласти в скрині поруч» розкладає речі по найближчих скринях. Улюблені речі (<kbd>Ctrl</kbd>+клік) обидві кнопки не чіпають.</p></div></li>
+<li class="vc" data-t="inv"><i data-i="iron_pickaxe"></i><div><b>Запасний інструмент</b><p>Зламаний інструмент одразу замінюється таким самим з інвентаря.</p></div></li>
+<li class="vc" data-t="inv"><i data-i="crafting_table"></i><div><b>Швидкі дії</b><p><kbd>Shift</kbd>+ПКМ кладе предмет у сітку крафту. <kbd>Z</kbd> — розширена панель, <kbd>F</kbd> працює й в інвентарі, <kbd>Shift</kbd>+<kbd>T</kbd> показує предмет у чаті.</p></div></li>
+<li class="vc" data-t="inv"><i data-i="shulker_box"></i><div><b>Шалкер і підказки</b><p>Предмет кладеться в коробку шалкера просто в інвентарі. При наведенні видно вміст шалкера й карти та ситність їжі. Пошук у скрині затемнює все зайве.</p></div></li>
+<li class="vc" data-t="inv"><i data-i="backpack"></i><div><b>Рюкзак і скрині в човнах</b><p>Рюкзак купують у чинбаря, відкривається ПКМ. У човен можна поставити скриню.</p></div></li>
+<li class="vc" data-t="inv"><i data-i="holding_totem"></i><div><b>Тотем утримування</b><p>З'являється на місці смерті й тримає речі. Забрати їх може будь-хто кількома ударами. Друга смерть його розсипає, а після смерті в PvP він не з'являється.</p></div></li>
+<li class="vc" data-t="inv"><i data-i="atlas"></i><div><b>Старовинний атлас</b><p>Карта, що сама позначає споруди. Відкривається клавішею <kbd>Y</kbd>.</p></div></li>
+<li class="vc" data-t="inv"><i data-i="gold_nugget"></i><div><b>Предмет на землі</b><p>Починає блимати за 10 секунд до зникнення.</p></div></li>
+<li class="vc" data-t="inv"><i data-i="paper"></i><div><b>Рецепти — у JEI</b><p>Ванільної книги рецептів немає. Як шукати — <a href="#discovery">«Рецепти й JEI»</a>.</p></div></li>
+<li class="vc" data-t="home"><i data-i="clock"></i><div><b>Сон</b><p>Ніч минає, коли сплять усі, крім відсутніх (хто не рухається дві хвилини). В одному ліжку сплять двоє й більше.</p></div></li>
+<li class="vc" data-t="home"><i data-i="saddle"></i><div><b>Кінь на двох</b><p>Другий гравець сідає позаду: ПКМ по коню. Кермує передній, задній може обернутися й відкрити інвентар. Так само з ослами й мулами.</p></div></li>
+<li class="vc" data-t="home"><i data-i="leather_helmet"></i><div><b>Скін</b><p><code>/skin</code> у чаті. Докладно — на сторінці <a href="#server">«Сервер»</a>.</p></div></li>
+<li class="vc" data-t="home"><i data-i="door"></i><div><b>Двері</b><p>Сусідні двері відчиняються разом. Стукати в двері голосніше, ніж ламати.</p></div></li>
+<li class="vc" data-t="home"><i data-i="ladder"></i><div><b>Драбини</b><p>Клацання по нижній драбині ставить нову під неї. Дивишся вниз — спускаєшся швидше.</p></div></li>
+<li class="vc" data-t="home"><i data-i="armor_stand"></i><div><b>Табличка й стійка</b><p>Табличку редагують ПКМ. Стійка для броні має руки й тримає зброю, а <kbd>Shift</kbd>+ПКМ міняє твою броню на її.</p></div></li>
+<li class="vc" data-t="home"><i data-i="jukebox"></i><div><b>Музика й режими</b><p>Платівка в програвачі вимикає фонову музику. <kbd>F3</kbd>+<kbd>F4</kbd> відкриває перемикач режимів гри.</p></div></li>
+<li class="vc" data-t="home"><i data-i="minecart"></i><div><b>Блок у вагонетку</b><p>ПКМ скринею, воронкою чи іншим блоком по вагонетці, без окремого крафту.</p></div></li>
+<li class="vc" data-t="home"><i data-i="stone"></i><div><b>Сісти</b><p>На сходи можна сісти: ПКМ.</p></div></li>
+<li class="vc" data-t="tools"><i data-i="wheat"></i><div><b>Урожай</b><p>ПКМ по стиглій рослині збирає її й одразу пересаджує. Мотика косить траву й збирає врожай на площі до 5×5: що краща мотика, то ширше.</p></div></li>
+<li class="vc" data-t="tools"><i data-i="iron_shovel"></i><div><b>Сокира, лопата, кайло</b><p>Сокира рубає листя, лопата робить стежку з бруду й знімає шари снігу, кайло швидше ламає поршні.</p></div></li>
+<li class="vc" data-t="tools"><i data-i="gold_hoe"></i><div><b>Золоті інструменти</b><p>Міцніші й швидші, ніж у звичайній грі.</p></div></li>
+<li class="vc" data-t="tools"><i data-i="cobblestone"></i><div><b>Простіший крафт</b><p>Кам'яні інструменти з будь-якого каменю чи кременю, сходи по 8, плити назад у блок, блок глини на 4 глини, будь-яку вовну можна перефарбувати.</p></div></li>
+<li class="vc" data-t="tools"><i data-i="glass_shard"></i><div><b>Уламки скла</b><p>Скло розбивається на уламки (з Вдачею — більше), а 4 уламки складаються назад у блок.</p></div></li>
+<li class="vc" data-t="tools"><i data-i="nether_brick"></i><div><b>Хвіртка з незерської цегли</b><p>Блоки пекельної цегли замість дощок і огорожі з пекельної цегли замість паличок: виходить 2.</p></div></li>
+<li class="vc" data-t="tools"><i data-i="furnace"></i><div><b>Піч</b><p>Приймає лише те, що можна переплавити, і дає більше самородків за залізні й золоті речі. Смолоскип у печі переплавляє 2 предмети.</p></div></li>
+<li class="vc" data-t="tools"><i data-i="beacon_compass"></i><div><b>Компас до маяка</b><p><kbd>Shift</kbd>+ПКМ компасом по маяку — і компас вказує на нього.</p></div></li>
+<li class="vc" data-t="tools"><i data-i="melon"></i><div><b>Кавун</b><p>Ножицями з кавуна можуть випасти всі 9 скибок.</p></div></li>
+<li class="vc" data-t="tools"><i data-i="pickarang"></i><div><b>Підбиранг</b><p>Кайло-бумеранг: летить, ламає, у що влучить, і повертається з дропом. Крафтиться з діамантовим серцем камнелиса, зачаровується на Незламність, Вдачу й Шовковий дотик.</p></div></li>
+<li class="vc" data-t="tools"><i data-i="cobblestone"></i><div><b>Колозабуд</b><p>Блок ставиться під той, на якому стоїш: подивись за край на нижню грань, і біля прицілу з'явиться рамка. <kbd>N</kbd> фіксує напрямок блоків. Схема — під картками.</p></div></li>
+<li class="vc" data-t="tools"><i data-i="composter"></i><div><b>Компостер</b><p>Перетворює рослини з усіх модів збірки на кісткове борошно.</p></div></li>
+<li class="vc" data-t="magic"><i data-i="enchanting_table"></i><div><b>Матриця чарів</b><p>Стіл зачарування збирає чари з частин, які ти розкладаєш на сітці. Частини коштують лазурит і досвід.</p></div></li>
+<li class="vc" data-t="magic"><i data-i="ancient_tome"></i><div><b>Древні фоліанти</b><p>Лежать у підземеллях і бібліотеках фортець. Фоліант і книга з тим самим чаром на ковадлі дають книгу на рівень вище максимуму: 35 рівнів, і ще 35 — накласти її на предмет.</p></div></li>
+<li class="vc" data-t="magic"><i data-i="rune"></i><div><b>Кольорові руни</b><p>З кристалевих печер. Фарбують сяйво чарів на предметі.</p></div></li>
+<li class="vc" data-t="magic"><i data-i="enchanted_book"></i><div><b>Нові чари</b><p>«Магнетизм» — інструмент сам збирає дроп. «Порятунок» — зношений предмет не зникає, а падає під ноги, щоб його полагодити (не в лаві!). Книга «Зняття прокляття» на ковадлі знімає прокляття.</p></div></li>
+<li class="vc" data-t="magic"><i data-i="m_spectre"></i><div><b>Нові прокляття</b><p>Незграбності, шкоди, переслідування, іржі. Їх накладає <a href="#mobs">Примара</a> дотиком, а Чаклунська шапка від цього захищає.</p></div></li>
+<li class="vc" data-t="magic"><i data-i="experience_bottle"></i><div><b>Ковадло</b><p>Зачарована книга й порожні скляні колби дають пляшечки чар. Чари з предмета переносяться в порожню книгу: вони слабшають, а предмет зникає. Предмет із барвником отримує кольорову назву (3 рівні).</p></div></li>
+<li class="vc" data-t="fight"><i data-i="trapped_bow"></i><div><b>Вибір стріл</b><p>Поки цілишся з лука, колесо миші перемикає тип стріл.</p></div></li>
+<li class="vc" data-t="fight"><i data-i="arrow_ender"></i><div><b>Нові стріли</b><p><i data-i="arrow_ender"></i>Ендер (стріла й перлина Енду) переносить, як перлина, але далі. <i data-i="arrow_explosive"></i>Вибухова (стріла й 2 пороху) вибухає. <i data-i="arrow_torch"></i>Факельна (стріла й смолоскип) ставить смолоскип, куди влучить.</p></div></li>
+<li class="vc" data-t="fight"><i data-i="brewing_stand"></i><div><b>Нові зілля</b><p>Квапливості (кристали призмарину), стійкості (ендер біотит), втоми (квапливість і ферментоване павуче око). <i data-i="crab_shell"></i>Стабільності (крабовий панцир): удари, стріли й вибухи відкидають удвічі слабше. Бачення загрози (сяйвогриб): темні місця, де можуть з'явитися монстри, іскрять.</p></div></li>
+<li class="vc" data-t="fight"><i data-i="totem"></i><div><b>Тотем безсмертя</b><p>Рятує з будь-якого місця в інвентарі, не лише з руки.</p></div></li>
+<li class="vc" data-t="fight"><i data-i="trident"></i><div><b>Тризуб</b><p>Лежить у сховищі <a href="#structures">підводного храму</a>, приблизно в кожному третьому-четвертому. Його кидають, а чари дають повернення, блискавку в грозу, ривок у воді чи під дощем і шкоду морським мобам.</p></div></li>
+<li class="vc" data-t="fight"><i data-i="slime"></i><div><b>Слиз і стрибучість</b><p>Блок слизу відкидає й збоку, і предмети теж. Стрибучість II і вища дає заходити на блок без стрибка.</p></div></li>
+<li class="vc" data-t="fight"><i data-i="sponge"></i><div><b>Губка</b><p>Падіння на губку зменшує шкоду. Мокра губка, поставлена в Незері, висихає сама.</p></div></li>
+<li class="vc" data-t="fight"><i data-i="dragon_breath"></i><div><b>Дихання дракона</b><p>Під час варіння не лишає колби, і його можна кидати.</p></div></li>
+<li class="vc" data-t="animals"><i data-i="bone"></i><div><b>Приручені тварини</b><p>Не отримують прямої шкоди від гравців і лікуються біля маяка з регенерацією. Собак і котів можна гладити: <kbd>Shift</kbd>+ПКМ.</p></div></li>
+<li class="vc" data-t="animals"><i data-i="m_wolf"></i><div><b>Вовки й коти</b><p>Вовки носять броню й скрині. Вовки й коти бувають різних забарвлень.</p></div></li>
+<li class="vc" data-t="animals"><i data-i="horse_whistle"></i><div><b>Свисток для коня</b><p>Кличе твого прирученого коня з відстані до 64 блоків, якщо на ньому ніхто не сидить і він не на прив'язі.</p></div></li>
+<li class="vc" data-t="animals"><i data-i="feather"></i><div><b>Кури, вівці, малі зомбі</b><p>Кури скидають пір'я й стрижуться ножицями. Вівці у вовні краще захищені. Малі зомбі горять на сонці.</p></div></li>
+<li class="vc" data-t="animals"><i data-i="m_golem"></i><div><b>Залізний голем</b><p>Тріскається від ран і лагодиться залізним злитком.</p></div></li>
+<li class="vc" data-t="animals"><i data-i="grass"></i><div><b>Корм із землі</b><p>Тварини самі їдять корм, що лежить на землі. Неробів серед жителів більше немає.</p></div></li>
+<li class="vc" data-t="animals"><i data-i="potato_poisonous"></i><div><b>Отруйна картопля</b><p>Згодована малюкові тварини, може його отруїти — і тоді він ніколи не виросте.</p></div></li>
+<li class="vc" data-t="animals"><i data-i="slime_bucket"></i><div><b>Слиз у відрі</b><p>ПКМ відром по маленькому слизу. У слизовому чанку він стрибає у відрі, а ПКМ по блоку випускає його назад.</p></div></li>
+<li class="vc" data-t="animals"><i data-i="dye_black"></i><div><b>Кальмари</b><p>Коли їх б'ють, пускають чорнило, що засліплює.</p></div></li>
+<li class="vc" data-t="fun"><i data-i="boat"></i><div><b>Вітрило на човні</b><p>ПКМ стягом по човну.</p></div></li>
+<li class="vc" data-t="fun"><i data-i="elytra"></i><div><b>Фарбовані елітри й назви</b><p>Елітри можна фарбувати, а предмети — підписувати кольоровими назвами. Ремонт елітр — на сторінці <a href="#end">«Шлях до Енду»</a>.</p></div></li>
+<li class="vc" data-t="fun"><i data-i="fireworks"></i><div><b>Копія феєрверка</b><p>Порожній феєрверк, скрафчений із готовим, стає його копією, а оригінал лишається.</p></div></li>
+<li class="vc" data-t="fun"><i data-i="witch_hat"></i><div><b>Чаклунська шапка</b><p>Трохи захищає й зменшує шкоду від відьом.</p></div></li>
+<li class="vc" data-t="fun"><i data-i="noteblock"></i><div><b>Нотні блоки</b><p>Мають власне меню налаштування, а з головою моба зверху грають його звук.</p></div></li>
+<li class="vc" data-t="fun"><i data-i="glowstone_dust"></i><div><b>Пил і порох на землі</b><p>Пил світлокаменю й порох можна класти на землю.</p></div></li>
+<li class="vc" data-t="fun"><i data-i="potato"></i><div><b>Крихітна картоплинка</b><p>Говорить, якщо її назвати.</p></div></li>
+<li class="vc" data-t="fun"><i data-i="pumpkin"></i><div><b>Голова гравця</b><p>Сніговий голем із гарбузом та ім'ям, якого вбила відьма, кидає голову гравця. Іменована голова, поставлена на землю, зберігає своє ім'я.</p></div></li>
+<li class="vc" data-t="fun"><i data-i="nautilus_shell"></i><div><b>Скарби</b><p>Оболонку наутилуса можна виловити як скарб. <i data-i="record_otherside"></i>Платівка «otherside» (Lena Raine) зрідка трапляється в скринях підземель і фортець.</p></div></li>
+</ul>
+  <!-- /vp:vanilla -->
   <!-- vp:misc --><div class="vp-figs"><figure class="net-fig"><div class="net-wrap"><svg class="net-map sec ip vp" viewBox="0 0 340 214" role="img" aria-label="Колозабуд: блок ставиться під край блока, на якому стоїш"><defs><marker id="vpD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
 <rect class="stone" x="20" y="110" width="40" height="40"/><rect class="stone" x="60" y="110" width="40" height="40"/><rect class="stone" x="100" y="110" width="40" height="40"/><rect class="stone" x="140" y="110" width="40" height="40"/>
 <circle class="who" cx="160" cy="46" r="9"/><path class="who" d="M160 55 V86 M160 64 l-12 10 M160 64 l12 10 M160 86 l-8 22 M160 86 l8 22"/>
@@ -2396,7 +2469,8 @@ const NAMES = {
   arrow_explosive: "Вибухова стріла", arrow_torch: "Факельна стріла", composter: "Компостер", trident: "Тризуб", nautilus_shell: "Оболонка наутилуса",
   record_otherside: "Музична платівка «otherside»", trowel: "Кельма", minecart: "Вагонетка", chest_minecart: "Вагонетка зі скринею", saddle: "Сідло",
   golden_apple: "Золоте яблуко",
-  crab_shell: "Крабовий панцир"
+  crab_shell: "Крабовий панцир",
+  door: "Дубові двері", iron_shovel: "Залізна лопата", sign: "Табличка", melon: "Кавун", record_cat: "Платівка", dye_black: "Чорнильний мішок", feather: "Перо", potato_poisonous: "Отруйна картопля", brewing_stand: "Варильна стійка", gunpowder: "Порох", name_tag: "Ярлик", atlas: "Старовинний атлас", clock: "Годинник", iron_pickaxe: "Залізне кайло", ladder: "Драбина", potato: "Картопля", nether_brick: "Пекельна цеглина", sponge: "Губка", noteblock: "Нотний блок", crafting_table: "Верстак", jukebox: "Програвач", pumpkin: "Гарбуз", shulker_box: "Фіолетова коробка шалкера", m_spectre: "Примара", m_wolf: "Вовк", m_golem: "Залізний голем"
 };
 const ORE_NAMES = { copper: "мідь", tin: "олово", sapphire: "сапфір", desh: "деш", iron: "залізо", aluminum: "алюміній", ilmenite: "ільменіт",
   quartz: "кварц", silicon: "кремній", nickel: "нікель", magnesium: "магній", meteoriciron: "метеоритне залізо", dolomite: "доломіт",
@@ -2959,6 +3033,28 @@ function startMap(DATA) {
 }
 
 route();
+/* vanilla-js */
+(() => {
+  const GN = { jei: "JEI", atlas: "Атлас", hwyla: "Hwyla", build: "Будова", misc: "Інше" };
+  const show = k => {
+    const box = k.closest(".kb-wrap").nextElementSibling;
+    document.querySelectorAll(".kb-k.sel").forEach(x => x.classList.remove("sel"));
+    k.classList.add("sel");
+    box.innerHTML = JSON.parse(k.dataset.a).map(([g, c, a]) => `<span class="kb-g">${GN[g]}</span><kbd>${esc(c)}</kbd> — ${esc(a)}`).join("<br>");
+  };
+  document.addEventListener("click", e => {
+    const k = e.target.closest(".kb-k.on"); if (k) show(k);
+    const c = e.target.closest(".vc-chips button");
+    if (c) {
+      const t = c.dataset.t, bar = c.parentElement;
+      bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === c));
+      bar.nextElementSibling.querySelectorAll(".vc").forEach(v => { v.hidden = !!t && v.dataset.t !== t; });
+    }
+  });
+  document.addEventListener("mouseover", e => { const k = e.target.closest(".kb-k.on"); if (k) show(k); });
+  document.addEventListener("focusin", e => { const k = e.target.closest(".kb-k.on"); if (k) show(k); });
+})();
+/* /vanilla-js */
 </script>
 
 </body>
