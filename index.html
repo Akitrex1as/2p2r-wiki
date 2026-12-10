@@ -640,6 +640,7 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
     <a href="#research">Відкриття планет</a>
     <a href="#space-survival">Виживання в космосі</a>
     <a href="#rockets">Ракети 1–6</a>
+    <a href="#missiles">Бойові ракети й ППО</a>
     <a href="#base">База, станція, техніка</a>
     <a href="#networks">Проводка, труби, вентиляція</a>
     <a href="#planets">Планети</a>
@@ -1725,7 +1726,7 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
   <div class="tbl"><table>
     <thead><tr><th>Світ</th><th>Підземелля</th><th class="n">Висота</th><th>Бос і нагорода</th></tr></thead>
     <tbody>
-      <tr><td><a href="#moon">Місяць</a></td><td>місячне підземелля; на поверхні місячні села</td><td class="n">Y≈26</td><td>скелет-бос → ключ 1 рівня, схема ракети 2 рівня</td></tr>
+      <tr><td><a href="#moon">Місяць</a></td><td>місячне підземелля; на поверхні місячні села</td><td class="n">Y≈26</td><td>скелет-бос → ключ 1 рівня, схема ракети 2 рівня; у скринях зрідка <a href="#missiles">схема бойової ракети</a></td></tr>
       <tr><td><a href="#mars">Марс</a></td><td>марсіанське підземелля</td><td class="n">—</td><td>кріпер-бос → ключ 2 рівня, схема ракети 3 рівня</td></tr>
       <tr><td><a href="#venus">Венера</a></td><td>підземелля з павутинням</td><td class="n">Y≈31</td><td>королева павуків → ключ 3 рівня</td></tr>
       <tr><td><a href="#asteroids">Астероїди</a></td><td>уламки чужих зондів</td><td class="n">—</td><td>лут без боса</td></tr>
@@ -2056,6 +2057,152 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
   <p>Кожен матеріал доступний на рівні нижче, тож застрягти неможливо. Ракеті 4 рівня потрібні ще три посадкові модулі: без третього вона не злетить. Їхні схеми шукай у скарбницях і стеж за деревом досягнень.</p>
   <h2>Паливо для далеких рейсів</h2>
   <p>Сепаратор рідин розділяє воду. Метан, етан, гелій і водень дають кращі суміші палива. Газ видобувай збирачем газу, рідини перетворюй через зріджувач і синтезатор метану. Газовий екстрактор набирає природний газ у каністру по 200 mB за раз.</p>
+  <p>Бойова ракета зі схемою з підземель Місяця й захист від неї — на сторінці <a href="#missiles">«Бойові ракети й ППО»</a>.</p>
+</article>
+
+<!-- ============ MISSILES ============ -->
+<article data-page="missiles" data-title="Бойові ракети й ППО">
+  <div class="crumbs">Космос</div>
+  <h1>Бойові ракети й ППО</h1>
+  <div class="wrap"><div>
+  <p class="lead">Бойова ракета везе блок динаміту на будь-яку вже відкриту точку й вибухає там. Захищає від неї лазерна турель, а екран з антеною попереджає про напад. Перед пуском усі гравці бачать у чаті, куди летить ракета.</p>
+  <ul data-icons="schematic_missile rocket_assembler landing_pad fuel_loader mission_control tnt laser_turret dish"></ul>
+
+  <h2>Як зібрати</h2>
+  <p>Схема «Бойова ракета» трапляється лише в скринях підземель Місяця, і рідше за інші схеми. Ракету збирає <b>Збирач ракет</b>: схема лежить у слоті ключа й не витрачається, а блок динаміту у вантажному слоті стає боєголовкою.</p>
+  <!-- vp:missile-build --><div class="vp-figs"><figure class="net-fig"><div class="net-wrap"><svg class="net-map sec ip vp" viewBox="0 0 340 232" role="img" aria-label="Збирач ракет: деталі, схема й динаміт дають бойову ракету"><defs><marker id="vmA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<image href="tex/nose_cone.png" x="12" y="10" width="24" height="24" class="px"/><text class="tag" x="44" y="27">головний обтічник</text>
+<image href="tex/heavy_plating.png" x="12" y="40" width="24" height="24" class="px"/><text class="tag" x="44" y="57">2 надміцні пластини</text>
+<image href="tex/rocket_engine.png" x="12" y="70" width="24" height="24" class="px"/><text class="tag" x="44" y="87">ракетний двигун</text>
+<image href="tex/booster.png" x="12" y="100" width="24" height="24" class="px"/><text class="tag" x="44" y="117">2 прискорювачі</text>
+<image href="tex/rocket_fins.png" x="12" y="130" width="24" height="24" class="px"/><text class="tag" x="44" y="147">2 стабілізатори</text>
+<image href="tex/schematic_missile.png" x="12" y="160" width="24" height="24" class="px"/><text class="tag" x="44" y="177">схема — ключ, лишається</text>
+<image href="tex/tnt.png" x="12" y="190" width="24" height="24"/><text class="tag" x="44" y="207">динаміт — боєголовка</text>
+<line class="sep" x1="38" y1="166" x2="196" y2="166"/>
+<path class="flow" d="M200 112 H236" marker-end="url(#vmA)"/>
+<image href="tex/rocket_assembler.png" x="196" y="64" width="40" height="40"/>
+<path class="alu" d="M286 46 L306.4 75.92 L265.6 75.92 Z"/><rect class="alu" x="265.6" y="75.92" width="40.8" height="92.48"/><image href="tex/tnt_side.png" x="266.6" y="94.96" width="38.8" height="38.8" class="px"/><path class="metal" d="M265.6 135.76 L247.24 182 L265.6 168.4 Z"/><path class="metal" d="M306.4 135.76 L324.76 182 L306.4 168.4 Z"/>
+<text class="tag lbl" x="286" y="204">бойова ракета</text>
+<text class="tag lbl" x="286" y="220">рівень 1–3</text>
+</svg></div><figcaption><b>Збирання.</b> Деталі ті ж, що для вантажної ракети. Рівень дає найгірша з двох пластин: надміцна — 1, 2-го рівня — 2, 3-го рівня — 3. Важкі обтічник, двигун і стабілізатори теж підходять, але рівня не додають.</figcaption></figure></div><!-- /vp:missile-build -->
+  <p>Рівень ракети вирішує, куди вона долетить, як і в <a href="#rockets">звичайних ракет</a>: 1 — Місяць, 2 — Марс і Фобос, 3 — астероїди, Венера, Меркурій і Церера. У межах свого світу летить ракета будь-якого рівня.</p>
+
+  <h2>Пуск</h2>
+  <ol>
+    <li>Постав ракету на <b>Злітний майданчик</b> 3×3.</li>
+    <li>Заправ її <b>Завантажувачем палива</b>, як вантажну ракету.</li>
+    <li>Не далі 24 блоків постав <b>Центр керування польотами</b> й підведи до нього енергію.</li>
+    <li>У центрі відкрий вкладку «Пуск», вибери ракету, небесне тіло й координати X і Z. Натисни «Задати ціль», потім «Пуск».</li>
+  </ol>
+  <!-- vp:missile-site --><div class="vp-figs"><figure class="net-fig"><div class="net-wrap"><svg class="net-map sec ip vp" viewBox="0 0 340 222" role="img" aria-label="Стартова позиція згори: майданчик 3×3 з ракетою, завантажувач палива поруч, центр керування не далі 24 блоків"><defs><marker id="vmB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<text class="zone" x="10" y="20">вигляд згори</text>
+<rect class="stone" x="56" y="70" width="24" height="24"/><rect class="stone" x="80" y="70" width="24" height="24"/><rect class="stone" x="104" y="70" width="24" height="24"/><rect class="stone" x="56" y="94" width="24" height="24"/><rect class="stone" x="80" y="94" width="24" height="24"/><rect class="stone" x="104" y="94" width="24" height="24"/><rect class="stone" x="56" y="118" width="24" height="24"/><rect class="stone" x="80" y="118" width="24" height="24"/><rect class="stone" x="104" y="118" width="24" height="24"/>
+<rect class="metal" x="74" y="102" width="6" height="8"/><rect class="metal" x="104" y="102" width="6" height="8"/><rect class="metal" x="88" y="88" width="8" height="6"/><rect class="metal" x="88" y="118" width="8" height="6"/><rect class="alu" x="81" y="95" width="22" height="22"/><rect class="alu" x="86" y="100" width="12" height="12"/><rect class="metal" x="90" y="104" width="4" height="4"/>
+<text class="tag" x="56" y="60">ракета на майданчику 3×3</text>
+<image href="tex/fuel_loader.png" x="14" y="90" width="36" height="36"/>
+<text class="tag" x="6" y="160">завантажувач</text><text class="tag" x="6" y="174">палива</text>
+<path class="radius" d="M132 106 H226"/>
+<text class="tag lbl" x="179" y="98">до 24 блоків</text>
+<text class="tag lbl" x="260" y="48">центр керування</text><text class="tag lbl" x="260" y="62">польотами</text>
+<image href="tex/mission_control.png" x="230" y="76" width="60" height="60"/>
+<path class="ln en" d="M260 138 V172"/>
+<image href="tex/energy_storage.png" x="244" y="170" width="32" height="32"/>
+<text class="tag" x="282" y="184">енергія</text><text class="tag" x="282" y="198">з мережі</text>
+</svg></div><figcaption><b>Стартова позиція.</b> Ракета стоїть на злітному майданчику, як вантажна. Центр керування бачить ракети на майданчиках не далі 24 блоків і сам бере з мережі енергію на кожен пуск.</figcaption></figure></div><!-- /vp:missile-site -->
+  <div class="note"><b>Червоний рядок у вкладці «Пуск»</b> — те, чого бракує: пального, енергії, боєголовки чи цілі. Поки він червоний, кнопка «Пуск» неактивна. Введені координати зберігаються, навіть якщо закрити вікно.</div>
+  <p>Ціль має бути у вже відкритій місцевості, де хтось уже побував. У невідкриту точку ракета не полетить.</p>
+
+  <h2>Пальне й енергія</h2>
+  <p>Що сильніша боєголовка, то важча ракета: їй треба більше пального, а центру керування — більше енергії на наведення.</p>
+  <ul>
+    <li><b>Пальне</b> = (400 mB на зліт + 1 mB на кожні 20 блоків до цілі) × вага боєголовки. Політ на інше небесне тіло замість відстані додає 1000 mB. Повний бак — 2000 mB.</li>
+    <li><b>Енергія.</b> Центр керування тримає до 500 000 gJ і набирає не більше 50 gJ за тік. Скільки ракет полетить поспіль, залежить від заряду центру й від того, скільки енергії дає база.</li>
+  </ul>
+  <div class="tbl"><table>
+    <thead><tr><th>Боєголовка</th><th>Пальне</th><th>Енергія, gJ</th><th>Зарядка центру з нуля</th></tr></thead>
+    <tbody>
+      <tr><td><i data-i="tnt"></i> Динаміт</td><td>×1</td><td>20 000</td><td>20 с</td></tr>
+      <tr><td><i data-i="tnt_2"></i> Динаміт 2 рівня</td><td>×1,25</td><td>40 000</td><td>40 с</td></tr>
+      <tr><td><i data-i="tnt_8"></i> Динаміт 8 рівня</td><td>×1,5</td><td>80 000</td><td>1 хв 20 с</td></tr>
+      <tr><td><i data-i="tnt_64"></i> Динаміт 64 рівня</td><td>×2</td><td>160 000</td><td>2 хв 40 с</td></tr>
+      <tr><td><i data-i="tnt_128"></i> Динаміт 128 рівня</td><td>×2,5</td><td>300 000</td><td>5 хв</td></tr>
+      <tr><td><i data-i="tnt_nuke"></i> ЯДЕРНЕ!</td><td>×3, не менше 1800 mB</td><td>500 000</td><td>8 хв 20 с</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Політ</h2>
+  <p>Ракета злітає й зникає з неба. Приблизно за 17 с вона з'являється за 250 блоків над ціллю й падає ще ≈3 с. У чаті всі бачать, хто запустив ракету й куди: район з точністю до 50 блоків. Після вибуху чи перехоплення приходить ще одне повідомлення.</p>
+  <!-- vp:missile-flight --><figure class="net-fig"><div class="net-wrap"><svg class="net-map sec ip vp wide" viewBox="0 0 680 250" role="img" aria-label="Політ у розрізі: пуск, падіння над ціллю, постріл турелі нижче висоти 256"><defs><marker id="vmC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="ground" x="0" y="212" width="680" height="38"/><line class="surface" x1="0" y1="212" x2="680" y2="212"/>
+<path class="alu" d="M60 150 L68.4 162.32 L51.6 162.32 Z"/><rect class="alu" x="51.6" y="162.32" width="16.8" height="38.08"/><image href="tex/tnt_side.png" x="52.6" y="170.16" width="14.8" height="14.8" class="px"/><path class="metal" d="M51.6 186.96 L44.04 206 L51.6 200.4 Z"/><path class="metal" d="M68.4 186.96 L75.96 206 L68.4 200.4 Z"/>
+<text class="tag lbl" x="60" y="232">пуск</text>
+<path class="smoke" d="M60 146 C70 60 120 20 170 10"/>
+<text class="tag" x="96" y="58">злітає й зникає</text>
+<text class="tag" x="96" y="72">з неба</text>
+<line class="sep" x1="250" y1="16" x2="250" y2="236"/>
+<path class="radius" d="M270 70 H670"/>
+<text class="tag" x="272" y="64">висота 256</text>
+<path class="alu" d="M430 48 L436.6 38.32 L423.4 38.32 Z"/><rect class="alu" x="423.4" y="8.4" width="13.2" height="29.92"/><image href="tex/tnt_side.png" x="424.4" y="20.96" width="11.2" height="11.2" class="px"/><path class="metal" d="M423.4 18.96 L417.46 4 L423.4 8.4 Z"/><path class="metal" d="M436.6 18.96 L442.54 4 L436.6 8.4 Z"/>
+<text class="tag" x="446" y="22">≈17 с: з'являється</text><text class="tag" x="446" y="36">за 250 блоків над ціллю</text>
+<path class="flow2" d="M430 52 V196" marker-end="url(#vmC)"/>
+<text class="tag" x="422" y="160" text-anchor="end">падає ≈3 с</text>
+<path class="rs" d="M610 196 L436 92"/>
+<text class="tag" x="530" y="120">постріл</text>
+<path class="lamp" d="M430 82 l5 8 l9 -3 l-5 8 l7 6 l-9 1 l-1 9 l-6 -7 l-7 5 l1 -9 l-9 -3 l9 -3 z"/>
+<text class="tag" x="316" y="98">збита: вибухає</text><text class="tag" x="316" y="112">високо в повітрі</text>
+<rect class="gone" x="414" y="196" width="32" height="16"/>
+<text class="tag lbl" x="430" y="232">ціль</text>
+<image href="tex/laser_turret.png" x="594" y="176" width="36" height="36"/>
+<text class="tag lbl" x="612" y="232">турель</text>
+<path class="radius" d="M446 204 H594"/>
+<text class="tag lbl" x="520" y="200">до 90 блоків</text>
+</svg></div><figcaption><b>Політ.</b> Через ≈20 с ракета падає на ціль. Турель у межах 90 блоків по горизонталі стріляє, щойно ракета опуститься нижче 256, і одного влучання досить. Якщо турель стоїть вище 224, вона стріляє на 32 блоки вище себе.</figcaption></figure><!-- /vp:missile-flight -->
+
+  <h2>Протиракетна оборона</h2>
+  <ul data-icons="laser_turret mission_control dish redstone_torch"></ul>
+  <ul>
+    <li><b>Лазерна турель</b> збиває чужі бойові ракети в радіусі 90 блоків по горизонталі, щойно ті опускаються нижче висоти 256. Одна ракета — один постріл: 1000 gJ із запасу турелі. Перезарядка триває 3 с, тож на серію з кількох ракет став кілька турелей.</li>
+    <li>Поки ракета ще вище, турель тримає заряд для неї й не відволікається на мобів. Ракет свого власника вона не чіпає.</li>
+    <li><b>Радар.</b> Екран відображення в режимі карти з антеною зв'язку не далі 16 блоків подає сигнал редстоуна, поки ракета летить на ціль не далі 160 блоків від екрана. На карті ціль позначає червона мітка.</li>
+    <li><b>База без гравців.</b> Під час нападу гра сама завантажує чанки з турелями, екранами й антенами біля цілі, тож оборона спрацює, навіть якщо поруч нікого немає. Аби турелі мали енергію, залиш їм сховище або генератор.</li>
+  </ul>
+  <!-- vp:missile-radar --><div class="vp-figs"><figure class="net-fig"><div class="net-wrap"><svg class="net-map sec ip vp" viewBox="0 0 340 226" role="img" aria-label="Радар: екран у режимі карти з антеною зв'язку подає сигнал редстоуна через інвертор на турель"><defs><marker id="vmD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<text class="tag" x="12" y="26">екран: режим карти</text>
+<rect class="box key" x="12" y="40" width="74" height="56" rx="2"/><rect x="18" y="46" width="62" height="44" fill="#3f6b3a"/><path d="M18 70 q14 -10 30 -2 t32 -6 V90 H18 Z" fill="#2f4f8f"/><circle cx="56" cy="62" r="4" fill="#e33"/>
+<image href="tex/dish.png" x="22" y="136" width="44" height="44" class="px"/>
+<path class="radius" d="M49 96 V134"/>
+<text class="tag" x="72" y="152">антена зв'язку</text><text class="tag" x="72" y="166">до 16 блоків</text>
+<path class="rs" d="M86 68 H120"/>
+<text class="tag" x="86" y="44">сигнал 15</text>
+<image href="tex/stone_flat.png" x="120" y="50" width="36" height="36" class="px"/>
+<rect class="seal" x="120" y="50" width="36" height="36" stroke-width="1"/>
+<image href="tex/redstone_torch.png" x="154" y="46" width="28" height="28" class="px" transform="rotate(25 168 60)"/>
+<path class="sep" d="M120 94 H184 M120 90 V98 M184 90 V98"/>
+<text class="tag" x="118" y="110">інвертор:</text><text class="tag" x="118" y="124">блок + факел</text><text class="tag" x="118" y="138">з редстоуну</text>
+<path class="rs" d="M186 68 H220" stroke-dasharray="4 4"/>
+<image href="tex/laser_turret.png" x="222" y="36" width="60" height="60"/>
+<text class="tag lbl" x="252" y="106">турель</text><text class="tag lbl" x="252" y="120">вмикається</text>
+<text class="tag" x="12" y="200">червона мітка на карті — ціль;</text><text class="tag" x="12" y="214">меншає, коли ракета ближче</text>
+</svg></div><figcaption><b>Радар.</b> Поки ракета летить на ціль не далі 160 блоків від екрана, екран подає сигнал 15 і показує ціль. Сигнал вимикає турель, тому між ними ставлять інвертор: будь-який блок із факелом з редстоуну на боці. Під час тривоги факел гасне й турель вмикається, а в мирний час вона мовчить і не витрачає енергію на мобів.</figcaption></figure></div><!-- /vp:missile-radar -->
+  <div class="note warn"><b>Незбита ракета ламає все поруч,</b> зокрема й турель. Не став єдину турель біля самого центру бази: краще дві-три на відстані одна від одної.</div>
+
+  <h2>ЯДЕРНЕ!</h2>
+  <p>Для блока ЯДЕРНЕ! потрібен матеріал з <a href="#venus">Венери</a>. Ракета з ним бере щонайменше 1800 mB пального й 500 000 gJ енергії центру. На місці вибуху на 3 ігрові доби лишається зона радіації.</p>
+  </div>
+  <aside class="infobox">
+    <div class="ib-title">Коротко</div>
+    <div class="ib-kind">бойова ракета</div>
+    <dl>
+      <dt>Схема</dt><dd>скрині підземель Місяця</dd>
+      <dt>Збирання</dt><dd>Збирач ракет</dd>
+      <dt>Рівні</dt><dd>1–3</dd>
+      <dt>Політ</dt><dd>≈20 с</dd>
+      <dt>Енергія пуску</dt><dd>20 000–500 000 gJ</dd>
+      <dt>Захист</dt><dd>Лазерна турель, 90 блоків</dd>
+      <dt>Радар</dt><dd>екран + антена, 160 блоків</dd>
+    </dl>
+  </aside>
+  </div>
 </article>
 
 <!-- ============ BASE ============ -->
@@ -2470,13 +2617,14 @@ const NAMES = {
   record_otherside: "Музична платівка «otherside»", trowel: "Кельма", minecart: "Вагонетка", chest_minecart: "Вагонетка зі скринею", saddle: "Сідло",
   golden_apple: "Золоте яблуко",
   crab_shell: "Крабовий панцир",
-  door: "Дубові двері", iron_shovel: "Залізна лопата", sign: "Табличка", melon: "Кавун", record_cat: "Платівка", dye_black: "Чорнильний мішок", feather: "Перо", potato_poisonous: "Отруйна картопля", brewing_stand: "Варильна стійка", gunpowder: "Порох", name_tag: "Ярлик", atlas: "Старовинний атлас", clock: "Годинник", iron_pickaxe: "Залізне кайло", ladder: "Драбина", potato: "Картопля", nether_brick: "Пекельна цеглина", sponge: "Губка", noteblock: "Нотний блок", crafting_table: "Верстак", jukebox: "Програвач", pumpkin: "Гарбуз", shulker_box: "Фіолетова коробка шалкера", m_spectre: "Примара", m_wolf: "Вовк", m_golem: "Залізний голем"
+  door: "Дубові двері", iron_shovel: "Залізна лопата", sign: "Табличка", melon: "Кавун", record_cat: "Платівка", dye_black: "Чорнильний мішок", feather: "Перо", potato_poisonous: "Отруйна картопля", brewing_stand: "Варильна стійка", gunpowder: "Порох", name_tag: "Ярлик", atlas: "Старовинний атлас", clock: "Годинник", iron_pickaxe: "Залізне кайло", ladder: "Драбина", potato: "Картопля", nether_brick: "Пекельна цеглина", sponge: "Губка", noteblock: "Нотний блок", crafting_table: "Верстак", jukebox: "Програвач", pumpkin: "Гарбуз", shulker_box: "Фіолетова коробка шалкера", m_spectre: "Примара", m_wolf: "Вовк", m_golem: "Залізний голем",
+ schematic_missile: "Схема: бойова ракета", rocket_assembler: "Збирач ракет", fuel_loader: "Завантажувач палива", mission_control: "Центр керування польотами", laser_turret: "Лазерна турель", dish: "Антена зв'язку", tnt: "Динаміт", tnt_8: "Динаміт 8 рівня", tnt_64: "Динаміт 64 рівня", booster: "Прискорювач 1-го рівня", plate_t2: "Надміцна пластина 2-го рівня", plate_t3: "Надміцна пластина 3-го рівня", nose_cone_t2: "Важкий головний обтічник", engine_t2: "Важкий ракетний двигун", fins_t2: "Важкий ракетний стабілізатор"
 };
 const ORE_NAMES = { copper: "мідь", tin: "олово", sapphire: "сапфір", desh: "деш", iron: "залізо", aluminum: "алюміній", ilmenite: "ільменіт",
   quartz: "кварц", silicon: "кремній", nickel: "нікель", magnesium: "магній", meteoriciron: "метеоритне залізо", dolomite: "доломіт",
   sulfur: "сірка", volcanic: "вулканічна руда", emerald: "смарагди", titanium: "ільменіт", coal: "вугілля", diamond: "діаманти",
   lapis: "лазурит", redstone: "редстоун", cobalt: "кобальт", gold: "золото" };
-const isCube = k => k.startsWith("ore_") || /^(cobblestone|wool|furnace|oak_log|coal_block|leaves|coal_generator|compressor|electric_compressor|circuit_fabricator|nasa_workbench|landing_pad|oxygen_collector|energy_storage|blackstone|polished_blackstone|polished_blackstone_bricks|cracked_blackstone_bricks|chiseled_blackstone|gilded_blackstone|brown_ice|ender_watcher|gravisand|redstone_sand|variable_lamp|rotator|rotator_sticky|slime_red|slime_blue|slime|rain_detector|tnt_2|tnt_128|tnt_nuke|composter|sea_lantern|piston|dispenser|enchanting_table|stone|quark_pipe|dungeon_key|iron_rod)$/.test(k);
+const isCube = k => k.startsWith("ore_") || /^(cobblestone|wool|furnace|oak_log|coal_block|leaves|coal_generator|compressor|electric_compressor|circuit_fabricator|nasa_workbench|landing_pad|oxygen_collector|energy_storage|blackstone|polished_blackstone|polished_blackstone_bricks|cracked_blackstone_bricks|chiseled_blackstone|gilded_blackstone|brown_ice|ender_watcher|gravisand|redstone_sand|variable_lamp|rotator|rotator_sticky|slime_red|slime_blue|slime|rain_detector|tnt_2|tnt_128|tnt_nuke|composter|sea_lantern|piston|dispenser|enchanting_table|stone|quark_pipe|dungeon_key|iron_rod|tnt|tnt_8|tnt_64|fuel_loader|rocket_assembler|mission_control|laser_turret)$/.test(k);
 const oreName = k => { const p = k.split("_"); return "Руда: " + (ORE_NAMES[p[p.length - 1]] || p[p.length - 1]); };
 const nameOf = k => NAMES[k] || (k.startsWith("ore_") ? oreName(k) : k);
 const img = (k, cls = "") => `<img src="tex/${k}.png" alt="${esc(nameOf(k))}" title="${esc(nameOf(k))}" class="${cls}${isCube(k) ? " cube" : ""}" loading="lazy" width="16" height="16">`;
