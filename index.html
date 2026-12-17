@@ -372,6 +372,21 @@ details.sp-table summary { cursor: pointer; color: var(--focus); font-size: 14px
 .speeds-key b.sp-more { background: color-mix(in srgb, var(--focus) 32%, transparent); }
 @media (max-width: 520px) { .speeds { grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); gap: 3px 8px; } .speeds .sp-who small { display: none; } }
 /* /speeds */
+/* diamonds */
+.diamonds { display: grid; gap: 2px; margin: 12px 0 4px; max-width: 640px; }
+.diamonds .dm-row { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) 4.2em 4.6em; gap: 8px; align-items: center; }
+.diamonds .dm-y { font: 500 12px var(--mono); color: var(--muted); text-align: right; }
+.diamonds .dm-track { position: relative; height: 16px; border-left: 3px solid transparent; }
+.diamonds .dm-lava .dm-track { border-left-color: var(--k-recipe); background: color-mix(in srgb, var(--k-recipe) 24%, transparent); }
+.diamonds .dm-bar { position: absolute; left: 0; top: 3px; height: 10px; background: var(--g-visual); }
+.diamonds .dm-here .dm-bar { background: var(--focus); }
+.diamonds .dm-n { font: 500 12px var(--mono); color: var(--ink); }
+.diamonds .dm-tag { font-size: 12px; color: var(--focus); font-weight: 600; }
+.dm-key { font-size: 13px; color: var(--muted); margin: 4px 0 14px; }
+.dm-key b { display: inline-block; width: 14px; height: 10px; margin-right: 6px; vertical-align: -1px; border-left: 3px solid var(--k-recipe); background: color-mix(in srgb, var(--k-recipe) 24%, transparent); }
+tr.dm-best td { font-weight: 600; }
+@media (max-width: 520px) { .diamonds .dm-row { grid-template-columns: 3em minmax(0, 1fr) 3.6em 4em; gap: 6px; } }
+/* /diamonds */
 .vp-figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 6px 18px; margin: 14px 0 20px; }
 .vp-figs .net-fig { margin: 0; }
 .net-map.vp { min-width: 0; }
@@ -1670,6 +1685,34 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
   <h1>Де що шукати</h1>
   <p class="lead">На якій висоті й у якому світі лежить кожна руда. Дані — з огляду світу Just Enough Resources: ті самі графіки показує JEI у грі, якщо відкрити руду й натиснути <kbd>U</kbd>.</p>
   <div class="note"><b>Як читати графік:</b> ліворуч — низ світу, праворуч — верх; чим вищий стовпчик, тим більше руди на цій висоті. «Найбільше на Y» — висота, де копати найвигідніше.</div>
+  <!-- vp:diamonds -->
+  <h2>Алмази: на якій висоті копати</h2>
+  <p>Стань ногами на <b>Y 11</b> (число Y на екрані <kbd>F3</kbd>) і копай довгі тунелі. Перед очима будуть шари 10–13, де алмазів найбільше, а озера лави лишаться під ногами: у печерах вони доходять лише до Y 10.</p>
+  <div class="diamonds" role="img" aria-label="Алмазна руда за висотою: від Y 5 до Y 13 приблизно однаково багато, на Y 14 удвічі менше, вище Y 15 майже немає. Озера лави до Y 10.">
+<div class="dm-row"><div class="dm-y">Y 16</div><div class="dm-track" title="Y 16: 9 блоків алмазної руди"><div class="dm-bar" style="width:0.1%"></div></div><div class="dm-n">9</div></div>
+<div class="dm-row"><div class="dm-y">Y 15</div><div class="dm-track" title="Y 15: 847 блоків алмазної руди"><div class="dm-bar" style="width:8.8%"></div></div><div class="dm-n">847</div></div>
+<div class="dm-row"><div class="dm-y">Y 14</div><div class="dm-track" title="Y 14: 4 712 блоків алмазної руди"><div class="dm-bar" style="width:49.2%"></div></div><div class="dm-n">4 712</div></div>
+<div class="dm-row dm-here"><div class="dm-y">Y 13</div><div class="dm-track" title="Y 13: 8 514 блоків алмазної руди"><div class="dm-bar" style="width:88.9%"></div></div><div class="dm-n">8 514</div><span class="dm-tag">стеля</span></div>
+<div class="dm-row dm-here"><div class="dm-y">Y 12</div><div class="dm-track" title="Y 12: 9 284 блоків алмазної руди"><div class="dm-bar" style="width:96.9%"></div></div><div class="dm-n">9 284</div><span class="dm-tag">тунель</span></div>
+<div class="dm-row dm-here"><div class="dm-y">Y 11</div><div class="dm-track" title="Y 11: 9 172 блоків алмазної руди"><div class="dm-bar" style="width:95.7%"></div></div><div class="dm-n">9 172</div><span class="dm-tag">тунель</span></div>
+<div class="dm-row dm-lava dm-here"><div class="dm-y">Y 10</div><div class="dm-track" title="Y 10: 9 403 блоків алмазної руди"><div class="dm-bar" style="width:98.1%"></div></div><div class="dm-n">9 403</div><span class="dm-tag">підлога</span></div>
+<div class="dm-row dm-lava"><div class="dm-y">Y 9</div><div class="dm-track" title="Y 9: 9 533 блоків алмазної руди"><div class="dm-bar" style="width:99.5%"></div></div><div class="dm-n">9 533</div></div>
+<div class="dm-row dm-lava"><div class="dm-y">Y 8</div><div class="dm-track" title="Y 8: 9 563 блоків алмазної руди"><div class="dm-bar" style="width:99.8%"></div></div><div class="dm-n">9 563</div></div>
+<div class="dm-row dm-lava"><div class="dm-y">Y 7</div><div class="dm-track" title="Y 7: 9 522 блоків алмазної руди"><div class="dm-bar" style="width:99.4%"></div></div><div class="dm-n">9 522</div></div>
+<div class="dm-row dm-lava"><div class="dm-y">Y 6</div><div class="dm-track" title="Y 6: 9 479 блоків алмазної руди"><div class="dm-bar" style="width:98.9%"></div></div><div class="dm-n">9 479</div></div>
+<div class="dm-row dm-lava"><div class="dm-y">Y 5</div><div class="dm-track" title="Y 5: 9 581 блоків алмазної руди"><div class="dm-bar" style="width:100.0%"></div></div><div class="dm-n">9 581</div></div>
+<div class="dm-row dm-lava"><div class="dm-y">Y 4</div><div class="dm-track" title="Y 4: 7 574 блоків алмазної руди"><div class="dm-bar" style="width:79.1%"></div></div><div class="dm-n">7 574</div></div>
+<div class="dm-row dm-lava"><div class="dm-y">Y 3</div><div class="dm-track" title="Y 3: 5 986 блоків алмазної руди"><div class="dm-bar" style="width:62.5%"></div></div><div class="dm-n">5 986</div></div>
+<div class="dm-row dm-lava"><div class="dm-y">Y 2</div><div class="dm-track" title="Y 2: 3 945 блоків алмазної руди"><div class="dm-bar" style="width:41.2%"></div></div><div class="dm-n">3 945</div></div>
+<div class="dm-row"><div class="dm-y">Y 1</div><div class="dm-track" title="Y 1: 2 052 блоків алмазної руди"><div class="dm-bar" style="width:21.4%"></div></div><div class="dm-n">2 052</div></div>
+  </div>
+  <p class="dm-key"><b></b>висоти з озерами лави · підрахунок справжньої руди у світі сервера, 31 607 чанків, грудень 2026</p>
+  <div class="tbl"><table>
+<thead><tr><th>Ноги на</th><th>Бачиш шари</th><th>Алмазів на очах</th></tr></thead>
+<tbody><tr class="dm-best"><td>Y 11</td><td>10–13</td><td>найбільше</td></tr><tr><td>Y 12</td><td>11–14</td><td>−13%</td></tr><tr><td>Y 13</td><td>12–15</td><td>−36%</td></tr></tbody>
+</table></div>
+  <div class="note"><b>Як не проґавити жилу:</b> копай паралельні тунелі з проміжком 2 блоки між ними. Так кожен блок на цих висотах опиниться у стіні якогось тунелю. Старі й нові («реалістичні») чанки тут однакові: Quark змінює рельєф, а не руди. Графік JER нижче показує алмази грубіше, бо рахує невелику пробну ділянку.</div>
+<!-- /vp:diamonds -->
   <div id="restabs"></div>
 </article>
 
