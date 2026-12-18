@@ -1954,7 +1954,7 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
   </ul>
   <div data-recipes="plate_iron plate_steel plate_bronze heavy_plating"></div>
   <h2>Енергія</h2>
-  <p>Акумулятори й сховище енергії тримають запас. Сонячна панель працює вдень без палива й без викидів: її збирають із повної сонячної панелі (6 одиночних модулів), 4 сталевих пластин, сталевої жердини, 2 дротів і базової напівпровідникової пластини. Покращеній панелі потрібні покращена напівпровідникова пластина й товстий алюмінієвий дріт.</p>
+  <p>Акумулятори й сховище енергії тримають запас. Сонячна панель працює вдень без палива й без викидів: її збирають із повної сонячної панелі (6 одиночних модулів), 4 сталевих пластин, сталевої жердини, 2 дротів і базової напівпровідникової пластини. Покращеній панелі потрібні покращена напівпровідникова пластина й товстий алюмінієвий дріт. Порівняння всіх джерел енергії — на сторінці <a href="#networks">«Проводка, труби, вентиляція»</a>.</p>
   <h2>Паливо й майданчик</h2>
   <ol>
     <li><i data-i="oil_bucket"></i>Нафта лежить під землею чорними озерами. Набери її відром або каністрою.</li>
@@ -2258,11 +2258,11 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
   <div class="crumbs">Космос</div>
   <h1>База, станція, техніка</h1>
   <h2>Енергія далеко від Землі</h2>
-  <p>Як прокласти дроти, кисень і рідини — на сторінці <a href="#networks">«Проводка, труби, вентиляція»</a>.</p>
+  <p>Скільки дає кожне джерело енергії і як прокласти дроти, кисень та рідини — на сторінці <a href="#networks">«Проводка, труби, вентиляція»</a>.</p>
   <ul>
     <li><b>Паливний генератор</b> спалює ракетне паливо, <b>газовий</b> — гази.</li>
     <li><b>Вітрова турбіна</b> працює лише там, де є атмосфера, а <b>сонячно-вітрова панель</b> — лише без неї.</li>
-    <li><b>Гібридна панель</b> дає вдвічі більше за покращену.</li>
+    <li><b>Гібридна панель</b> дає вчетверо більше за покращену.</li>
     <li>На <b>Венері</b> є геотермальний генератор, що бере тепло з надр.</li>
   </ul>
   <h2>Захист бази</h2>
@@ -2310,6 +2310,40 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
     <li><b>Вугільний генератор</b> дає викиди, як піч. Став його надворі або з димарем (дивись нижче).</li>
   </ul>
   <div class="note-box"><b>Схема:</b> генератори → сховище енергії → одна магістраль уздовж машин. Так легко побачити, де бракує енергії, і додати генератор без перекладання дротів.</div>
+
+  <!-- vp:energy -->
+  <h2 id="energy-sources">Звідки брати енергію</h2>
+  <p>Три перші машини разом беруть до <b>140 gJ за тік</b>: електричний компресор 75, електропіч 45, виробник мікросхем 20. Нафтоочисному заводу треба ще 60. Одна базова сонячна панель стільки не дасть, тож їй потрібен у пару генератор на паливі.</p>
+  <div class="speeds" role="img" aria-label="Скільки енергії дає кожне джерело, у gJ за тік: базова сонячна панель 13–45, покращена 23–45, паливний генератор на лаві 47, на нафті 63, на ракетному паливі 95, вугільний генератор 120, вітрова турбіна 17–120, гібридна сонячна панель 92–180, газовий генератор 144–216.">
+<div></div><div class="sp-axis"><span style="left:0.00%">0</span><span style="left:16.67%">50</span><span style="left:33.33%">100</span><span style="left:50.00%">150</span><span style="left:66.67%">200</span><span style="left:83.33%">250</span><span style="left:100.00%">300</span></div>
+<div class="sp-stage">На Землі</div>
+<div class="sp-who"><i data-i="solar_module"></i>Базова сонячна панель<small>опівдні 45, за добу в середньому 13</small></div><div class="sp-track" title="Базова сонячна панель: 13–45 gJ за тік"><div class="sp-bar" style="width:4.33%"></div><div class="sp-more" style="left:4.33%;width:10.67%"></div><span class="sp-val" style="left:15.00%">13–45</span></div>
+<div class="sp-who"><i data-i="solar_module"></i>Покращена сонячна панель<small>стежить за сонцем, за добу 23</small></div><div class="sp-track" title="Покращена сонячна панель: 23–45 gJ за тік"><div class="sp-bar" style="width:7.67%"></div><div class="sp-more" style="left:7.67%;width:7.33%"></div><span class="sp-val" style="left:15.00%">23–45</span></div>
+<div class="sp-who"><i data-i="fuel_generator"></i>Паливний генератор, лава<small>відро кладеться в слот</small></div><div class="sp-track" title="Паливний генератор, лава: 47 gJ за тік"><div class="sp-bar" style="width:15.67%"></div><span class="sp-val" style="left:15.67%">47</span></div>
+<div class="sp-who"><i data-i="fuel_generator"></i>Паливний генератор, нафта<small>подається трубою</small></div><div class="sp-track" title="Паливний генератор, нафта: 63 gJ за тік"><div class="sp-bar" style="width:21.00%"></div><span class="sp-val" style="left:21.00%">63</span></div>
+<div class="sp-who"><i data-i="fuel_generator"></i>Паливний генератор, паливо<small>каністра кладеться в слот</small></div><div class="sp-track" title="Паливний генератор, паливо: 95 gJ за тік"><div class="sp-bar" style="width:31.67%"></div><span class="sp-val" style="left:31.67%">95</span></div>
+<div class="sp-who"><i data-i="coal_generator"></i>Вугільний генератор<small>розігрівається 20 секунд, димить</small></div><div class="sp-track" title="Вугільний генератор: 120 gJ за тік"><div class="sp-bar" style="width:40.00%"></div><span class="sp-val" style="left:40.00%">120</span></div>
+<div class="sp-stage">Далі в космосі</div>
+<div class="sp-who">Вітрова турбіна<small>що вище, то більше; потрібне метеоритне залізо</small></div><div class="sp-track" title="Вітрова турбіна: 17–120 gJ за тік"><div class="sp-bar" style="width:5.67%"></div><div class="sp-more" style="left:5.67%;width:34.33%"></div><span class="sp-val" style="left:40.00%">17–120</span></div>
+<div class="sp-who"><i data-i="solar_module"></i>Гібридна сонячна панель<small>опівдні 180, за добу 92</small></div><div class="sp-track" title="Гібридна сонячна панель: 92–180 gJ за тік"><div class="sp-bar" style="width:30.67%"></div><div class="sp-more" style="left:30.67%;width:29.33%"></div><span class="sp-val" style="left:60.00%">92–180</span></div>
+<div class="sp-who">Газовий генератор<small>природний газ, водень або метан</small></div><div class="sp-track" title="Газовий генератор: 144–216 gJ за тік"><div class="sp-bar" style="width:48.00%"></div><div class="sp-more" style="left:48.00%;width:24.00%"></div><span class="sp-val" style="left:72.00%">144–216</span></div>
+</div>
+  <p class="speeds-key"><span><b></b>постійно або в середньому за добу</span><span><b class="sp-more"></b>найбільше, за найкращих умов</span><span>шкала — gJ за тік</span></p>
+
+  <h3>Скільки енергії в паливі</h3>
+  <div class="tbl"><table>
+<thead><tr><th>Паливо</th><th>Горить</th><th>Енергія, gJ</th><th>Скільки це вугілин</th></tr></thead>
+<tbody><tr><td><i data-i="charcoal"></i> Деревне вугілля</td><td>8 с</td><td>19 200</td><td>0,5</td></tr><tr><td><i data-i="coal"></i> Вугілля</td><td>16 с</td><td>38 400</td><td>1</td></tr><tr><td><i data-i="lava_bucket"></i> Відро лави</td><td>4 хв</td><td>230 000</td><td>6</td></tr><tr><td><i data-i="coal_block"></i> Блок вугілля</td><td>2 хв 40 с</td><td>380 000</td><td>10</td></tr><tr><td><i data-i="oil_bucket"></i> Відро нафти</td><td>8 хв</td><td>630 000</td><td>16</td></tr><tr><td><i data-i="fuel_canister"></i> 1000 mB ракетного палива</td><td>17 хв</td><td>1,9 млн</td><td>50</td></tr></tbody>
+</table></div>
+  <ul>
+    <li><b>Вугільний генератор</b> заповнюй стосом вугілля або блоками. Повну потужність він набирає 20 секунд, а одна вугілина горить 16, тож поодинці вона згорає майже даремно.</li>
+    <li><b>Паливний генератор</b> крафтиться ще на Землі: 4 мідні каністри, 3 сталеві пластини, скляна панель і вугільний генератор. Почни з лави: її повно на Y 10 і нижче.</li>
+    <li><b>Нафту переганяй на паливо.</b> Паливо дає втричі більше енергії, ніж та сама нафта, а завод бере на перегонку лише десяту частину виграшу. Одного заводу вистачить на десяток генераторів. Озера нафти лежать на Y 13–32.</li>
+    <li><b>Сонячним панелям</b> потрібне відкрите небо над усіма 9 клітинками. Вночі, а на Землі й у дощ, вони не працюють. На космічній станції дають удвічі більше.</li>
+    <li><b>Вітрова турбіна</b> працює і вночі, а в грозу втричі сильніше. Став її якомога вище, просто неба. Ротор зношується: залізного вистачає на пів години роботи, сталевого на 1,5 години, пластикового на 6, вуглецевого на 18.</li>
+  </ul>
+  <div class="note"><b>Не вистачає енергії?</b> Спершу зазирни в генератор, чи є там паливо, і в сховище енергії, чи не порожнє воно. Далі додай другий генератор, а вже потім нові машини.</div>
+<!-- /vp:energy -->
 
   <h2>Рідини й гази</h2>
   <ul data-icons="fluid_pipe fluid_pipe_red fluid_tank liquid_extractor refinery fuel_generator"></ul>
@@ -2627,6 +2661,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 /* ---------- in-game textures (tex/, taken from the pack's own resource packs and mods) ---------- */
 const NAMES = {
+  lava_bucket: "Відро лави",
   coal: "Вугілля", charcoal: "Деревне вугілля", iron_ingot: "Залізний злиток", gold_nugget: "Золотий самородок", diamond: "Діамант",
   redstone: "Редстоун", repeater: "Редстоуновий повторювач", lapis: "Лазурит", redstone_torch: "Факел з редстоуну",
   ender_pearl: "Перлина Енду", blaze_powder: "Пил блейза", ender_eye: "Око Енду", glass_bottle: "Скляна колба",
