@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Енциклопедія збірки 2P2R для Minecraft 1.12.2: встановлення, сервер, виживання на Землі, космос, планети, моди.">
 <link rel="icon" href="tex/body_earth.png">
+<link rel="alternate" hreflang="uk" href="https://akitrex1as.github.io/2p2r-wiki/">
+<link rel="alternate" hreflang="en" href="https://akitrex1as.github.io/2p2r-wiki/en.html">
+<link rel="alternate" hreflang="x-default" href="https://akitrex1as.github.io/2p2r-wiki/en.html">
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; font: 14px/1.5 system-ui, sans-serif; }
@@ -111,6 +114,14 @@ code, kbd { font: 13px var(--mono); border: 1px solid var(--line); border-radius
 .search { margin-left: auto; position: relative; width: min(340px, 46vw); }
 .search input { width: 100%; border-radius: 999px; font-size: 14px; background: #16171a; border: 1px solid #3b3f46; padding: 8px 12px; }
 .search input::placeholder { color: var(--faint); }
+/* lang: language switch at the right end of the top bar (index.html = Ukrainian, en.html = English) */
+.lang { display: flex; flex: none; gap: 2px; padding: 2px; border: 1px solid #3b3f46; border-radius: 999px; background: #16171a; }
+.lang a { padding: 5px 9px; border-radius: 999px; font: 600 12px/1 var(--mono); letter-spacing: .06em; color: #c9ccd2; text-decoration: none; }
+.lang a:hover { color: #fff; text-decoration: none; }
+.lang a[aria-current] { background: var(--accent); color: #fff; }
+.lang a:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+@media (max-width: 420px) { .lang a { padding: 5px 7px; } }
+/* /lang */
 .results { position: absolute; right: 0; top: calc(100% + 6px); width: min(440px, 92vw); max-height: 60vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; padding: 6px; background: var(--panel-solid); border-color: var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 .results a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
 .results a:hover, .results a:focus-visible { background: var(--chip); }
@@ -632,6 +643,19 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
 </style>
 </head>
 <body>
+<script>
+/* lang-pick: a reader who has not chosen yet gets Ukrainian if the browser speaks Ukrainian or sits in Ukraine (region UA or a Kyiv time zone), English otherwise */
+(function () {
+  var here = document.documentElement.lang === "en" ? "en" : "uk", want;
+  try { want = localStorage.getItem("wiki-lang"); } catch (e) {}
+  if (want !== "uk" && want !== "en") {
+    var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""], tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    want = langs.some(function (l) { return /^uk\b|-UA$/i.test(l); }) || /^Europe\/(Kyiv|Kiev|Uzhgorod|Zaporozhye)$/.test(tz) ? "uk" : "en";
+  }
+  if (want !== here) location.replace((want === "en" ? "en.html" : "./") + location.hash);
+})();
+</script>
 
 <canvas id="stars" aria-hidden="true"></canvas>
 
@@ -642,7 +666,22 @@ svg.spark line { stroke: var(--line); stroke-width: 1; }
     <input id="find" type="search" placeholder="Пошук: Марс, кисень, /skin…" aria-label="Пошук по енциклопедії" autocomplete="off">
     <div class="results" id="results" hidden></div>
   </div>
+  <nav class="lang" aria-label="Мова сторінки">
+    <a href="./" hreflang="uk" lang="uk" data-lang="uk" title="Українська">UA</a><a href="en.html" hreflang="en" lang="en" data-lang="en" title="English">EN</a>
+  </nav>
 </header>
+<script>
+/* lang-switch: the choice is remembered and the open section (the #hash) is kept */
+document.querySelectorAll(".lang a").forEach(function (a) {
+  var here = document.documentElement.lang === "en" ? "en" : "uk";
+  if (a.dataset.lang === here) a.setAttribute("aria-current", "page");
+  a.addEventListener("click", function (e) {
+    e.preventDefault();
+    try { localStorage.setItem("wiki-lang", a.dataset.lang); } catch (x) {}
+    if (a.dataset.lang !== here) location.href = a.getAttribute("href") + location.hash;
+  });
+});
+</script>
 
 <div class="shell">
   <nav class="rail" id="rail" aria-label="Розділи">
